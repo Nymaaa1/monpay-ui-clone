@@ -1,0 +1,115 @@
+{
+  "nav": {
+    "openApi": "OPEN API",
+    "uxGuide": "UX зөвлөгөө",
+    "terms": "Үйлчилгээний нөхцөл",
+    "help": "Тусламж",
+    "lang": "MN"
+  },
+  "hero": {
+    "title": "MONPAY OPEN API PLATFORM",
+    "subtitle": "Хамгийн хүртээмжтэй төлбөр тооцооны шийдлийг таны бизнест зориулж бүтээв.",
+    "cta": "API Documentation"
+  },
+  "cards": {
+    "miniApp": {
+      "title": "Mini App API",
+      "desc": "Монпэй апликейшнд өөрийн вебсайтаа байршуулж төлбөр хүлээн авах шийдэл"
+    },
+    "merchantQr": {
+      "title": "Merchant QR API",
+      "desc": "Дэлгэцэд Монпэй QR код үүсгэж Монпэй апликейшнаар уншуулах шийдэл"
+    },
+    "userQr": {
+      "title": "User QR API",
+      "desc": "Хэрэглэгчийн Монпэй QR-ийг QR уншигчаар уншуулж төлбөрөө авах шийдэл"
+    },
+    "deepLink": {
+      "title": "Deep link API",
+      "desc": "Өөрийн апликейшнаас Монпэй апликейшныг нээж төлбөр төлөх шийдэл"
+    },
+    "tanCode": {
+      "title": "TAN code API",
+      "desc": "Утасны дугаарт мессежээр ирэх кодоор баталгаажуулж төлбөр хүлээн авах шийдэл"
+    }
+  },
+  "partners": {
+    "title": "Хамтрагч байгууллагууд"
+  },
+  "sidebar": {
+    "miniApp": "MINI APP API",
+    "miniAppIntro": "Танилцуулга",
+    "miniAppToken": "Get Access Token",
+    "miniAppUserInfo": "User info",
+    "miniAppCreateInvoice": "Create Invoice",
+    "miniAppCheckInvoice": "Check Invoice",
+    "miniAppWebhook": "Payment web hook",
+    "merchantQr": "MERCHANT PRESENTED QR API",
+    "merchantQrIntro": "Танилцуулга",
+    "merchantQrToken": "Get Access Token",
+    "merchantQrCreate": "Create QR",
+    "merchantQrCheck": "Check Transaction",
+    "merchantQrWebhook": "Payment web hook",
+    "userQr": "USER PRESENTED QR API",
+    "userQrIntro": "Танилцуулга",
+    "userQrToken": "Get Access Token",
+    "userQrScan": "Scan QR",
+    "userQrCheck": "Check Transaction",
+    "deepLink": "DEEP LINK API",
+    "deepLinkIntro": "Танилцуулга",
+    "deepLinkToken": "Get Access Token",
+    "deepLinkCreate": "Create Invoice",
+    "deepLinkCheck": "Check Invoice",
+    "deepLinkWebhook": "Payment web hook",
+    "tanCode": "TAN CODE API",
+    "tanCodeIntro": "Танилцуулга",
+    "tanCodeToken": "Get Access Token",
+    "tanCodeCreate": "Create Invoice",
+    "tanCodeCheck": "Check Invoice",
+    "uxGuide": "UX ЗӨВЛӨГӨӨ",
+    "termsOfService": "ҮЙЛЧИЛГЭЭНИЙ НӨХЦӨЛ",
+    "privacyPolicy": "НУУЦЛАЛ, АЮУЛГҮЙ БАЙДЛЫН БОДЛОГО",
+    "helpSupport": "ТУСЛАМЖ",
+    "merchantWeb": "МЕРЧАНТ ВЭБ"
+  },
+  "docs": {
+    "miniApp": {
+      "title": "Mini App",
+      "downloadPostman": "Download Sample Postman collection",
+      "introTitle": "Танилцуулга",
+      "introP1": "Мини апп бол Монпэй апликейшнд өөрийн веб сайтыг нэмж оруулан бүтээгдэхүүн үйлчилгээгээ хэрэглэгчдэд санал болгож худалдан борлуулах боломжийг мерчантуудад олгох зорилготой бүтээгдсэн платформ юм.",
+      "introP2": "Мерчант өөрийн бүтээгдэхүүн үйлчилгээний веб сайтыг дараах алхмын дагуу Монпэй апликейшнд нэмэх боломжтой.",
+      "step1": "Монпэй үйлчилгээнд мерчантаар бүртгүүлнэ.",
+      "step2": "Бидэнтэй холбогдож мини апп ID болон OAuth 2.0 (clientID, хэрэглэгчийн нууц үг) нууцлалаа авна.",
+      "contactEmail": "Холбоо барих имэйл хаяг:",
+      "principleTitle": "Үндсэн ажиллагааны зарчим",
+      "principleDesc": "Мини апп-аа амжилттай холбосны дараа энгийн төлбөр төлөх үйл ажиллагаа дараах байдлаар явагдана:",
+      "preparation": "Бэлтгэл ажил:",
+      "tokenEndpoint": "Token endpoint:",
+      "resourceEndpoint": "Resource endpoint:"
+    },
+    "merchantQr": {
+      "title": "Merchant QR",
+      "introTitle": "Танилцуулга",
+      "introP1": "Merchant QR API нь мерчантын дэлгэцэд Монпэй QR код үүсгэж, хэрэглэгч Монпэй апликейшнаар уншуулан төлбөр төлөх боломжийг олгоно."
+    },
+    "userQr": {
+      "title": "User QR",
+      "introTitle": "Танилцуулга",
+      "introP1": "User QR API нь хэрэглэгчийн Монпэй QR кодыг мерчантын QR уншигчаар уншуулж төлбөр авах боломжийг олгоно."
+    },
+    "deepLink": {
+      "title": "Deep Link",
+      "introTitle": "Танилцуулга",
+      "introP1": "Deep Link API нь мерчантын апликейшнаас Монпэй апликейшныг шууд нээж төлбөрийн нэхэмжлэх үүсгэн төлбөр төлөх боломжийг олгоно."
+    },
+    "tanCode": {
+      "title": "TAN Code",
+      "introTitle": "Танилцуулга",
+      "introP1": "TAN Code API нь хэрэглэгчийн утасны дугаарт мессежээр ирэх нэг удаагийн кодоор баталгаажуулж төлбөр хүлээн авах боломжийг олгоно."
+    }
+  },
+  "footer": {
+    "copyright": "© 2024 MonPay. Бүх эрх хуулиар хамгаалагдсан."
+  }
+}

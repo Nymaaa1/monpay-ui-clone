@@ -1,0 +1,115 @@
+{
+  "nav": {
+    "openApi": "OPEN API",
+    "uxGuide": "UX Guide",
+    "terms": "Terms of Service",
+    "help": "Help",
+    "lang": "EN"
+  },
+  "hero": {
+    "title": "MONPAY OPEN API PLATFORM",
+    "subtitle": "The most accessible payment solution built for your business.",
+    "cta": "API Documentation"
+  },
+  "cards": {
+    "miniApp": {
+      "title": "Mini App API",
+      "desc": "Host your website in the MonPay app and receive payments"
+    },
+    "merchantQr": {
+      "title": "Merchant QR API",
+      "desc": "Generate MonPay QR codes on screen for scanning with MonPay app"
+    },
+    "userQr": {
+      "title": "User QR API",
+      "desc": "Scan user's MonPay QR code with a QR reader to receive payment"
+    },
+    "deepLink": {
+      "title": "Deep link API",
+      "desc": "Open MonPay app from your application to make payments"
+    },
+    "tanCode": {
+      "title": "TAN code API",
+      "desc": "Receive payments by verifying with a code sent via SMS"
+    }
+  },
+  "partners": {
+    "title": "Partner Organizations"
+  },
+  "sidebar": {
+    "miniApp": "MINI APP API",
+    "miniAppIntro": "Introduction",
+    "miniAppToken": "Get Access Token",
+    "miniAppUserInfo": "User info",
+    "miniAppCreateInvoice": "Create Invoice",
+    "miniAppCheckInvoice": "Check Invoice",
+    "miniAppWebhook": "Payment web hook",
+    "merchantQr": "MERCHANT PRESENTED QR API",
+    "merchantQrIntro": "Introduction",
+    "merchantQrToken": "Get Access Token",
+    "merchantQrCreate": "Create QR",
+    "merchantQrCheck": "Check Transaction",
+    "merchantQrWebhook": "Payment web hook",
+    "userQr": "USER PRESENTED QR API",
+    "userQrIntro": "Introduction",
+    "userQrToken": "Get Access Token",
+    "userQrScan": "Scan QR",
+    "userQrCheck": "Check Transaction",
+    "deepLink": "DEEP LINK API",
+    "deepLinkIntro": "Introduction",
+    "deepLinkToken": "Get Access Token",
+    "deepLinkCreate": "Create Invoice",
+    "deepLinkCheck": "Check Invoice",
+    "deepLinkWebhook": "Payment web hook",
+    "tanCode": "TAN CODE API",
+    "tanCodeIntro": "Introduction",
+    "tanCodeToken": "Get Access Token",
+    "tanCodeCreate": "Create Invoice",
+    "tanCodeCheck": "Check Invoice",
+    "uxGuide": "UX GUIDE",
+    "termsOfService": "TERMS OF SERVICE",
+    "privacyPolicy": "PRIVACY & SECURITY POLICY",
+    "helpSupport": "HELP & SUPPORT",
+    "merchantWeb": "MERCHANT WEB"
+  },
+  "docs": {
+    "miniApp": {
+      "title": "Mini App",
+      "downloadPostman": "Download Sample Postman collection",
+      "introTitle": "Introduction",
+      "introP1": "Mini App is a platform built to allow merchants to add their website to the MonPay application, offering products and services to users for purchase.",
+      "introP2": "Merchants can add their product/service website to the MonPay application by following these steps:",
+      "step1": "Register as a merchant on the MonPay platform.",
+      "step2": "Contact us to get your Mini App ID and OAuth 2.0 (clientID, secret) credentials.",
+      "contactEmail": "Contact email:",
+      "principleTitle": "Operating Principles",
+      "principleDesc": "After successfully connecting your Mini App, the basic payment process works as follows:",
+      "preparation": "Preparation:",
+      "tokenEndpoint": "Token endpoint:",
+      "resourceEndpoint": "Resource endpoint:"
+    },
+    "merchantQr": {
+      "title": "Merchant QR",
+      "introTitle": "Introduction",
+      "introP1": "Merchant QR API allows merchants to generate MonPay QR codes on their display for users to scan with the MonPay application to make payments."
+    },
+    "userQr": {
+      "title": "User QR",
+      "introTitle": "Introduction",
+      "introP1": "User QR API allows merchants to scan a user's MonPay QR code with their QR reader to receive payments."
+    },
+    "deepLink": {
+      "title": "Deep Link",
+      "introTitle": "Introduction",
+      "introP1": "Deep Link API allows merchants to open the MonPay application directly from their app to create invoices and process payments."
+    },
+    "tanCode": {
+      "title": "TAN Code",
+      "introTitle": "Introduction",
+      "introP1": "TAN Code API allows merchants to receive payments by sending a one-time verification code via SMS to the user's phone number."
+    }
+  },
+  "footer": {
+    "copyright": "© 2024 MonPay. All rights reserved."
+  }
+}
