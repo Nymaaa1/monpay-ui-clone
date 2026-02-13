@@ -1,0 +1,164 @@
+import { NavLink, useLocation } from "react-router-dom";
+import { useTranslation } from "@/context/LanguageContext";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import { useState } from "react";
+
+interface SidebarGroup {
+  labelKey: string;
+  basePath: string;
+  children: { labelKey: string; path: string }[];
+}
+
+const sidebarGroups: SidebarGroup[] = [
+  {
+    labelKey: "sidebar.miniApp",
+    basePath: "/guide/mini-app",
+    children: [
+      { labelKey: "sidebar.miniAppIntro", path: "/guide/mini-app" },
+      { labelKey: "sidebar.miniAppToken", path: "/guide/mini-app/token" },
+      { labelKey: "sidebar.miniAppUserInfo", path: "/guide/mini-app/user-info" },
+      { labelKey: "sidebar.miniAppCreateInvoice", path: "/guide/mini-app/create-invoice" },
+      { labelKey: "sidebar.miniAppCheckInvoice", path: "/guide/mini-app/check-invoice" },
+      { labelKey: "sidebar.miniAppWebhook", path: "/guide/mini-app/webhook" },
+    ],
+  },
+  {
+    labelKey: "sidebar.merchantQr",
+    basePath: "/guide/merchant-qr",
+    children: [
+      { labelKey: "sidebar.merchantQrIntro", path: "/guide/merchant-qr" },
+      { labelKey: "sidebar.merchantQrToken", path: "/guide/merchant-qr/token" },
+      { labelKey: "sidebar.merchantQrCreate", path: "/guide/merchant-qr/create" },
+      { labelKey: "sidebar.merchantQrCheck", path: "/guide/merchant-qr/check" },
+      { labelKey: "sidebar.merchantQrWebhook", path: "/guide/merchant-qr/webhook" },
+    ],
+  },
+  {
+    labelKey: "sidebar.userQr",
+    basePath: "/guide/user-qr",
+    children: [
+      { labelKey: "sidebar.userQrIntro", path: "/guide/user-qr" },
+      { labelKey: "sidebar.userQrToken", path: "/guide/user-qr/token" },
+      { labelKey: "sidebar.userQrScan", path: "/guide/user-qr/scan" },
+      { labelKey: "sidebar.userQrCheck", path: "/guide/user-qr/check" },
+    ],
+  },
+  {
+    labelKey: "sidebar.deepLink",
+    basePath: "/guide/deep-link",
+    children: [
+      { labelKey: "sidebar.deepLinkIntro", path: "/guide/deep-link" },
+      { labelKey: "sidebar.deepLinkToken", path: "/guide/deep-link/token" },
+      { labelKey: "sidebar.deepLinkCreate", path: "/guide/deep-link/create" },
+      { labelKey: "sidebar.deepLinkCheck", path: "/guide/deep-link/check" },
+      { labelKey: "sidebar.deepLinkWebhook", path: "/guide/deep-link/webhook" },
+    ],
+  },
+  {
+    labelKey: "sidebar.tanCode",
+    basePath: "/guide/tan-code",
+    children: [
+      { labelKey: "sidebar.tanCodeIntro", path: "/guide/tan-code" },
+      { labelKey: "sidebar.tanCodeToken", path: "/guide/tan-code/token" },
+      { labelKey: "sidebar.tanCodeCreate", path: "/guide/tan-code/create" },
+      { labelKey: "sidebar.tanCodeCheck", path: "/guide/tan-code/check" },
+    ],
+  },
+];
+
+const standaloneLinks = [
+  { labelKey: "sidebar.uxGuide", path: "/guide/ux-guide" },
+  { labelKey: "sidebar.termsOfService", path: "/guide/terms" },
+  { labelKey: "sidebar.privacyPolicy", path: "/guide/privacy" },
+  { labelKey: "sidebar.helpSupport", path: "/guide/help" },
+  { labelKey: "sidebar.merchantWeb", path: "/guide/merchant-web" },
+];
+
+export default function DocsSidebar() {
+  const { t } = useTranslation();
+  const location = useLocation();
+  const currentPath = location.pathname;
+
+  return (
+    <aside className="w-64 shrink-0 border-r border-border bg-background overflow-y-auto h-[calc(100vh-64px)] sticky top-16 hidden lg:block">
+      <nav className="py-4 px-2">
+        {sidebarGroups.map((group) => (
+          <SidebarGroupItem
+            key={group.basePath}
+            group={group}
+            currentPath={currentPath}
+            t={t}
+          />
+        ))}
+        {standaloneLinks.map((link) => (
+          <NavLink
+            key={link.path}
+            to={link.path}
+            className={({ isActive }) =>
+              `block px-4 py-2.5 text-xs font-semibold tracking-wide transition-colors ${
+                isActive
+                  ? "text-primary"
+                  : "text-muted-foreground hover:text-foreground"
+              }`
+            }
+          >
+            {t(link.labelKey)}
+          </NavLink>
+        ))}
+      </nav>
+    </aside>
+  );
+}
+
+function SidebarGroupItem({
+  group,
+  currentPath,
+  t,
+}: {
+  group: SidebarGroup;
+  currentPath: string;
+  t: (key: string) => string;
+}) {
+  const isGroupActive = currentPath.startsWith(group.basePath);
+  const [open, setOpen] = useState(isGroupActive);
+
+  return (
+    <div className="mb-1">
+      <button
+        onClick={() => setOpen(!open)}
+        className={`w-full flex items-center justify-between px-4 py-2.5 text-xs font-semibold tracking-wide transition-colors ${
+          isGroupActive
+            ? "text-primary"
+            : "text-muted-foreground hover:text-foreground"
+        }`}
+      >
+        <span>{t(group.labelKey)}</span>
+        {open ? (
+          <ChevronDown className="w-4 h-4" />
+        ) : (
+          <ChevronRight className="w-4 h-4" />
+        )}
+      </button>
+      {open && (
+        <div className="ml-4 border-l border-border">
+          {group.children.map((child) => {
+            const isActive = currentPath === child.path;
+            return (
+              <NavLink
+                key={child.path}
+                to={child.path}
+                className={`block px-4 py-1.5 text-sm transition-colors ${
+                  isActive
+                    ? "text-primary font-medium border-l-2 border-primary -ml-px"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {t(child.labelKey)}
+              </NavLink>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -47,6 +47,9 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        "monpay-dark": "hsl(var(--monpay-dark))",
+        "monpay-purple": "hsl(var(--monpay-purple))",
+        "monpay-cyan": "hsl(var(--monpay-cyan))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
