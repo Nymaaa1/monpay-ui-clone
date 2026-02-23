@@ -86,7 +86,20 @@
       "principleDesc": "After successfully connecting your Mini App, the basic payment process works as follows:",
       "preparation": "Preparation:",
       "tokenEndpoint": "Token endpoint:",
-      "resourceEndpoint": "Resource endpoint:"
+      "resourceEndpoint": "Resource endpoint:",
+      "overviewTitle": "Overview",
+      "overviewDesc": "The Mini App API provides an interface for merchants to host their web services within the MonPay application, enabling them to offer products and services to users and receive payments seamlessly.",
+      "authTitle": "Authentication",
+      "authDesc": "The Mini App API uses OAuth 2.0 protocol for authentication. Follow the steps below:",
+      "authStep1": "Obtain an access token using client credentials",
+      "authStep2": "Include the token in the Authorization header",
+      "authStep3": "Refresh the token when it expires",
+      "endpointsTitle": "API Endpoints",
+      "errorsTitle": "Error Codes",
+      "errorsDesc": "The API uses standard HTTP status codes:",
+      "examplesTitle": "Code Examples",
+      "copySuccess": "Copied!",
+      "copy": "Copy"
     },
     "merchantQr": {
       "title": "Merchant QR",
@@ -107,6 +120,58 @@
       "title": "TAN Code",
       "introTitle": "Introduction",
       "introP1": "TAN Code API allows merchants to receive payments by sending a one-time verification code via SMS to the user's phone number."
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "lastUpdated": "Last updated: January 1, 2024",
+      "tocTitle": "Table of Contents",
+      "section1Title": "1. General Terms",
+      "section1Content": "These Terms of Service define all terms and conditions related to the use of the MonPay Open API platform. By using our API services, you agree to fully accept these terms.",
+      "section2Title": "2. Registration & Access",
+      "section2Content": "To use the API, you must register as a merchant and obtain the required access credentials.",
+      "section2Items": [
+        "Complete the merchant registration form",
+        "Meet verification requirements",
+        "Receive API keys and security credentials",
+        "Store access credentials securely"
+      ],
+      "section3Title": "3. API Usage Limits",
+      "section3Content": "Limits are set on the number of API requests, frequency, and data volume. Access may be temporarily suspended if these limits are violated.",
+      "section3Highlight": "Important: The API request limit is 100 requests per minute.",
+      "section4Title": "4. Billing & Payments",
+      "section4Content": "The cost of MonPay API usage depends on the service package you selected. Billing is processed at the end of each month.",
+      "section5Title": "5. Data Privacy",
+      "section5Content": "We pay special attention to protecting the privacy of your and your users' data. All data is stored in encrypted form.",
+      "section6Title": "6. Service Interruptions",
+      "section6Content": "Services may be temporarily suspended for system maintenance and updates. We will try to provide advance notice.",
+      "section7Title": "7. Liability",
+      "section7Content": "MonPay is not liable for indirect damages resulting from API usage. Merchants are responsible for ensuring the security of their own systems.",
+      "section8Title": "8. Changes to Terms",
+      "section8Content": "MonPay reserves the right to modify these terms at any time. Registered merchants will be notified by email when terms are changed.",
+      "contactNote": "For questions or feedback, please contact merchantservice@mobicom.mn."
+    },
+    "help": {
+      "title": "Help & Support",
+      "searchPlaceholder": "Search...",
+      "categoriesTitle": "Categories",
+      "categories": {
+        "api": { "title": "API Integration", "desc": "API connection, configuration, technical support" },
+        "payments": { "title": "Payments", "desc": "Payment transactions, refunds, receipts" },
+        "account": { "title": "Account", "desc": "Merchant registration, settings, permissions" },
+        "security": { "title": "Security", "desc": "Privacy, authentication, protection" }
+      },
+      "faqTitle": "Frequently Asked Questions",
+      "faq": [
+        { "q": "How do I get my API key?", "a": "After creating a merchant account, send a request to merchantservice@mobicom.mn to get your API key." },
+        { "q": "Is there a test environment?", "a": "Yes, we offer a sandbox environment. Contact us to get your test API key." },
+        { "q": "What information is needed to set up a webhook?", "a": "You need a webhook URL, authentication details (if any), and specify the event types to receive." },
+        { "q": "What is the API request limit?", "a": "Standard merchants: 100 requests per minute. Premium merchants: 500 requests per minute." },
+        { "q": "How do I process a refund?", "a": "Refunds can be processed using the Refund API endpoint or through the merchant portal." },
+        { "q": "What currencies are supported?", "a": "Currently, only MNT (Mongolian Tugrik) is supported." }
+      ],
+      "contactTitle": "Contact Us",
+      "contactDesc": "If you need support, please reach out to us:",
+      "contactEmail": "merchantservice@mobicom.mn"
     }
   },
   "footer": {
