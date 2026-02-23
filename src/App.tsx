@@ -17,6 +17,7 @@ import HelpPage from "./pages/docs/HelpPage";
 import PrivacyPage from "./pages/docs/PrivacyPage";
 import MerchantWebPage from "./pages/docs/MerchantWebPage";
 import DocSubPage from "./pages/docs/DocSubPage";
+import MiniAppTokenPage from "./pages/docs/MiniAppTokenPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -32,7 +33,7 @@ const App = () => (
             <Route path="/" element={<Home />} />
             <Route path="/guide" element={<DocsLayout />}>
               <Route path="mini-app" element={<MiniAppPage />} />
-              <Route path="mini-app/token" element={<DocSubPage section="mini-app" page="token" />} />
+              <Route path="mini-app/token" element={<MiniAppTokenPage />} />
               <Route path="mini-app/user-info" element={<DocSubPage section="mini-app" page="user-info" />} />
               <Route path="mini-app/create-invoice" element={<DocSubPage section="mini-app" page="create-invoice" />} />
               <Route path="mini-app/check-invoice" element={<DocSubPage section="mini-app" page="check-invoice" />} />
