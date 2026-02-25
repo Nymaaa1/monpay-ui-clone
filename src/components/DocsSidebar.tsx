@@ -27,8 +27,7 @@ const sidebarGroups: SidebarGroup[] = [
     basePath: "/guide/merchant-qr",
     children: [
       { labelKey: "sidebar.merchantQrIntro", path: "/guide/merchant-qr" },
-      { labelKey: "sidebar.merchantQrToken", path: "/guide/merchant-qr/token" },
-      { labelKey: "sidebar.merchantQrCreate", path: "/guide/merchant-qr/create" },
+      { labelKey: "sidebar.merchantQrGenerate", path: "/guide/merchant-qr/generate" },
       { labelKey: "sidebar.merchantQrCheck", path: "/guide/merchant-qr/check" },
       { labelKey: "sidebar.merchantQrWebhook", path: "/guide/merchant-qr/webhook" },
     ],

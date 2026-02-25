@@ -14,8 +14,16 @@ import MiniAppCreateInvoicePage from "./pages/docs/MiniAppCreateInvoicePage";
 import MiniAppCheckInvoicePage from "./pages/docs/MiniAppCheckInvoicePage";
 import MiniAppWebhookPage from "./pages/docs/MiniAppWebhookPage";
 import MerchantQrPage from "./pages/docs/MerchantQrPage";
+import MerchantQrGeneratePage from "./pages/docs/MerchantQrGeneratePage";
+import MerchantQrCheckPage from "./pages/docs/MerchantQrCheckPage";
 import UserQrPage from "./pages/docs/UserQrPage";
+import UserQrGeneratePage from "./pages/docs/UserQrGeneratePage";
+import UserQrCheckPage from "./pages/docs/UserQrCheckPage";
 import DeepLinkPage from "./pages/docs/DeepLinkPage";
+import DeepLinkTokenPage from "./pages/docs/DeepLinkTokenPage";
+import DeepLinkCreateInvoicePage from "./pages/docs/DeepLinkCreateInvoicePage";
+import DeepLinkCheckInvoicePage from "./pages/docs/DeepLinkCheckInvoicePage";
+import DeepLinkWebhookPage from "./pages/docs/DeepLinkWebhookPage";
 import TanCodePage from "./pages/docs/TanCodePage";
 import UxGuidePage from "./pages/docs/UxGuidePage";
 import TermsPage from "./pages/docs/TermsPage";
@@ -46,21 +54,20 @@ const App = () => (
               <Route path="mini-app/webhook" element={<MiniAppWebhookPage />} />
               {/* Merchant QR */}
               <Route path="merchant-qr" element={<MerchantQrPage />} />
-              <Route path="merchant-qr/token" element={<DocSubPage section="merchant-qr" page="token" />} />
-              <Route path="merchant-qr/create" element={<DocSubPage section="merchant-qr" page="create" />} />
-              <Route path="merchant-qr/check" element={<DocSubPage section="merchant-qr" page="check" />} />
+              <Route path="merchant-qr/generate" element={<MerchantQrGeneratePage />} />
+              <Route path="merchant-qr/check" element={<MerchantQrCheckPage />} />
               <Route path="merchant-qr/webhook" element={<DocSubPage section="merchant-qr" page="webhook" />} />
               {/* User QR */}
               <Route path="user-qr" element={<UserQrPage />} />
-              <Route path="user-qr/generate" element={<DocSubPage section="user-qr" page="generate" />} />
-              <Route path="user-qr/check-purchase" element={<DocSubPage section="user-qr" page="check-purchase" />} />
+              <Route path="user-qr/generate" element={<UserQrGeneratePage />} />
+              <Route path="user-qr/check-purchase" element={<UserQrCheckPage />} />
               <Route path="user-qr/webhook" element={<DocSubPage section="user-qr" page="webhook" />} />
               {/* Deep Link */}
               <Route path="deep-link" element={<DeepLinkPage />} />
-              <Route path="deep-link/token" element={<DocSubPage section="deep-link" page="token" />} />
-              <Route path="deep-link/create" element={<DocSubPage section="deep-link" page="create" />} />
-              <Route path="deep-link/check" element={<DocSubPage section="deep-link" page="check" />} />
-              <Route path="deep-link/webhook" element={<DocSubPage section="deep-link" page="webhook" />} />
+              <Route path="deep-link/token" element={<DeepLinkTokenPage />} />
+              <Route path="deep-link/create" element={<DeepLinkCreateInvoicePage />} />
+              <Route path="deep-link/check" element={<DeepLinkCheckInvoicePage />} />
+              <Route path="deep-link/webhook" element={<DeepLinkWebhookPage />} />
               {/* TAN Code */}
               <Route path="tan-code" element={<TanCodePage />} />
               <Route path="tan-code/customer" element={<DocSubPage section="tan-code" page="customer" />} />
