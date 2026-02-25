@@ -12,6 +12,14 @@ export default function DocSubPage({ section, page }: { section: string; page: s
     create: "Create QR / Invoice",
     check: "Check Transaction",
     scan: "Scan QR",
+    generate: "QR Generate",
+    "check-purchase": "QR Check Purchase",
+    customer: "Customer",
+    reward: "Reward",
+    sell: "Sell",
+    "sell-confirm": "Sell Confirm",
+    "sell-card": "Sell Card",
+    transaction: "Transaction",
   };
 
   return (
