@@ -32,30 +32,39 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/guide" element={<DocsLayout />}>
+              {/* Mini App */}
               <Route path="mini-app" element={<MiniAppPage />} />
               <Route path="mini-app/token" element={<MiniAppTokenPage />} />
               <Route path="mini-app/user-info" element={<DocSubPage section="mini-app" page="user-info" />} />
               <Route path="mini-app/create-invoice" element={<DocSubPage section="mini-app" page="create-invoice" />} />
               <Route path="mini-app/check-invoice" element={<DocSubPage section="mini-app" page="check-invoice" />} />
               <Route path="mini-app/webhook" element={<DocSubPage section="mini-app" page="webhook" />} />
+              {/* Merchant QR */}
               <Route path="merchant-qr" element={<MerchantQrPage />} />
               <Route path="merchant-qr/token" element={<DocSubPage section="merchant-qr" page="token" />} />
               <Route path="merchant-qr/create" element={<DocSubPage section="merchant-qr" page="create" />} />
               <Route path="merchant-qr/check" element={<DocSubPage section="merchant-qr" page="check" />} />
               <Route path="merchant-qr/webhook" element={<DocSubPage section="merchant-qr" page="webhook" />} />
+              {/* User QR */}
               <Route path="user-qr" element={<UserQrPage />} />
-              <Route path="user-qr/token" element={<DocSubPage section="user-qr" page="token" />} />
-              <Route path="user-qr/scan" element={<DocSubPage section="user-qr" page="scan" />} />
-              <Route path="user-qr/check" element={<DocSubPage section="user-qr" page="check" />} />
+              <Route path="user-qr/generate" element={<DocSubPage section="user-qr" page="generate" />} />
+              <Route path="user-qr/check-purchase" element={<DocSubPage section="user-qr" page="check-purchase" />} />
+              <Route path="user-qr/webhook" element={<DocSubPage section="user-qr" page="webhook" />} />
+              {/* Deep Link */}
               <Route path="deep-link" element={<DeepLinkPage />} />
               <Route path="deep-link/token" element={<DocSubPage section="deep-link" page="token" />} />
               <Route path="deep-link/create" element={<DocSubPage section="deep-link" page="create" />} />
               <Route path="deep-link/check" element={<DocSubPage section="deep-link" page="check" />} />
               <Route path="deep-link/webhook" element={<DocSubPage section="deep-link" page="webhook" />} />
+              {/* TAN Code */}
               <Route path="tan-code" element={<TanCodePage />} />
-              <Route path="tan-code/token" element={<DocSubPage section="tan-code" page="token" />} />
-              <Route path="tan-code/create" element={<DocSubPage section="tan-code" page="create" />} />
-              <Route path="tan-code/check" element={<DocSubPage section="tan-code" page="check" />} />
+              <Route path="tan-code/customer" element={<DocSubPage section="tan-code" page="customer" />} />
+              <Route path="tan-code/reward" element={<DocSubPage section="tan-code" page="reward" />} />
+              <Route path="tan-code/sell" element={<DocSubPage section="tan-code" page="sell" />} />
+              <Route path="tan-code/sell-confirm" element={<DocSubPage section="tan-code" page="sell-confirm" />} />
+              <Route path="tan-code/sell-card" element={<DocSubPage section="tan-code" page="sell-card" />} />
+              <Route path="tan-code/transaction" element={<DocSubPage section="tan-code" page="transaction" />} />
+              {/* Standalone */}
               <Route path="ux-guide" element={<UxGuidePage />} />
               <Route path="terms" element={<TermsPage />} />
               <Route path="privacy" element={<PrivacyPage />} />

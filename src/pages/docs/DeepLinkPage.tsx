@@ -1,13 +1,69 @@
 import { useTranslation } from "@/context/LanguageContext";
+import seqDiagram from "@/assets/diagrams/seq-diagram-deep-link.png";
 
 export default function DeepLinkPage() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+  const isMn = language === "mn";
+
   return (
-    <article>
-      <h1 className="text-3xl font-bold text-foreground mb-8">{t("docs.deepLink.title")}</h1>
-      <section>
+    <article className="max-w-3xl">
+      {/* Header with Postman download */}
+      <div className="flex items-center justify-between mb-8">
+        <h1 className="text-3xl font-bold text-foreground">{t("docs.deepLink.title")}</h1>
+        <a
+          href="https://wallet.candy.mn/rest/files/Deeplink.postman_collection.json"
+          className="flex items-center gap-2 border border-primary text-primary px-4 py-2 rounded-lg hover:bg-primary/5 transition-colors text-sm font-medium"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          🔥 {t("docs.miniApp.downloadPostman")}
+        </a>
+      </div>
+
+      {/* Танилцуулга */}
+      <section className="mb-10">
         <h2 className="text-xl font-semibold text-primary mb-4">{t("docs.deepLink.introTitle")}</h2>
-        <p className="text-foreground leading-relaxed">{t("docs.deepLink.introP1")}</p>
+        <p className="text-foreground/80 leading-relaxed mb-4">
+          {isMn
+            ? "Монпэй Deeplink нь өөрийн вебсайт эсвэл мобайл апп -тай мерчантууд бүтээгдэхүүнээ борлуулахад туслах зорилготой бүтээгдсэн төлбөрийн шийдэл юм. Төлбөр төлөлтийн энэхүү цогц шийдлийг ашиглан нийт Монпэй хэрэглэгчдэд бүтээгдэхүүнээ санал болгох, орлогоо нэмэгдүүлэх мөн хэрэглэгчиддээ нэгэн шинэ төлбөрийн суваг нэмэх боломжийг бид та бүхэнд олгож байна."
+            : "MonPay Deep Link is a payment solution designed to help merchants with their own website or mobile app sell their products. Using this comprehensive payment solution, we enable you to offer your products to all MonPay users, increase your revenue, and provide your customers with a new payment channel."}
+        </p>
+        <p className="text-foreground/80 leading-relaxed mb-4">
+          {isMn
+            ? "Монпэй Deeplink төлбөрийн хэрэгслийг өөрийн системтэйгээ холбож хэрэглэхийг хүсвэл дараах алхамуудыг хэрэгжүүлэхэд л хангалттай:"
+            : "To integrate the MonPay Deep Link payment tool with your system, simply follow these steps:"}
+        </p>
+        <ol className="list-decimal list-inside space-y-3 text-foreground/80">
+          <li>
+            {isMn
+              ? "Монпэй үйлчилгээнд мерчантаар бүртгүүлнэ. Ингэснээр хэрэглэгчид зориулсан төлбөрийн нэхэмжлэх үүсгэх эрхтэй болно."
+              : "Register as a merchant with MonPay. This gives you the right to create payment invoices for users."}{" "}
+            <a href="https://merchant.monpay.mn/mn/online-register" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">
+              https://merchant.monpay.mn/mn/online-register
+            </a>
+          </li>
+          <li>
+            {isMn
+              ? "Бидэнтэй холбогдож мини апп ID болон OAuth 2.0 (clientID, хэрэглэгчийн нууц үг) нууцлалаа авна."
+              : "Contact us to get your app ID and OAuth 2.0 (clientID, secret) credentials."}{" "}
+            ({isMn ? "Холбоо барих имэйл хаяг:" : "Contact email:"}{" "}
+            <a href="mailto:merchantservice@mobicom.mn" className="text-primary hover:underline">
+              merchantservice@mobicom.mn
+            </a>)
+          </li>
+        </ol>
+      </section>
+
+      {/* Sequence Diagram */}
+      <section className="mb-10">
+        <img
+          src={seqDiagram}
+          alt={isMn ? "Дарааллын диаграм" : "Sequence diagram"}
+          className="w-full rounded-lg"
+        />
+        <p className="text-center text-sm text-muted-foreground mt-3">
+          {isMn ? "Дарааллын диаграм" : "Sequence diagram"}
+        </p>
       </section>
     </article>
   );

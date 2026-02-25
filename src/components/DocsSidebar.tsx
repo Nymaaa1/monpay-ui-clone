@@ -38,9 +38,9 @@ const sidebarGroups: SidebarGroup[] = [
     basePath: "/guide/user-qr",
     children: [
       { labelKey: "sidebar.userQrIntro", path: "/guide/user-qr" },
-      { labelKey: "sidebar.userQrToken", path: "/guide/user-qr/token" },
-      { labelKey: "sidebar.userQrScan", path: "/guide/user-qr/scan" },
-      { labelKey: "sidebar.userQrCheck", path: "/guide/user-qr/check" },
+      { labelKey: "sidebar.userQrGenerate", path: "/guide/user-qr/generate" },
+      { labelKey: "sidebar.userQrCheckPurchase", path: "/guide/user-qr/check-purchase" },
+      { labelKey: "sidebar.userQrWebhook", path: "/guide/user-qr/webhook" },
     ],
   },
   {
@@ -59,9 +59,12 @@ const sidebarGroups: SidebarGroup[] = [
     basePath: "/guide/tan-code",
     children: [
       { labelKey: "sidebar.tanCodeIntro", path: "/guide/tan-code" },
-      { labelKey: "sidebar.tanCodeToken", path: "/guide/tan-code/token" },
-      { labelKey: "sidebar.tanCodeCreate", path: "/guide/tan-code/create" },
-      { labelKey: "sidebar.tanCodeCheck", path: "/guide/tan-code/check" },
+      { labelKey: "sidebar.tanCodeCustomer", path: "/guide/tan-code/customer" },
+      { labelKey: "sidebar.tanCodeReward", path: "/guide/tan-code/reward" },
+      { labelKey: "sidebar.tanCodeSell", path: "/guide/tan-code/sell" },
+      { labelKey: "sidebar.tanCodeSellConfirm", path: "/guide/tan-code/sell-confirm" },
+      { labelKey: "sidebar.tanCodeSellCard", path: "/guide/tan-code/sell-card" },
+      { labelKey: "sidebar.tanCodeTransaction", path: "/guide/tan-code/transaction" },
     ],
   },
 ];
