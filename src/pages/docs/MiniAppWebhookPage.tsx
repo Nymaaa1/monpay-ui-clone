@@ -1,70 +1,64 @@
 import { useTranslation } from "@/context/LanguageContext";
-import CodeBlock from "@/components/CodeBlock";
+import ApiDocTemplate from "@/components/ApiDocTemplate";
 
-const webhookPayload = `{
-  "event": "invoice.paid",
-  "data": {
-    "id": "INV-20240101-001",
-    "amount": 1000,
-    "orderId": "ORDER-2024-001",
-    "status": "PAID",
-    "paidAt": "2024-01-15T10:35:00Z",
-    "paidBy": {
-      "phone": "976XXXXXXXX",
-      "firstName": "Бат"
-    }
-  },
-  "timestamp": "2024-01-15T10:35:01Z",
-  "signature": "sha256=a1b2c3d4e5f6..."
-}`;
+const phpCode = `// Webhook handler example
+$payload = file_get_contents('php://input');
+$data = json_decode($payload, true);
 
-const webhookHeaders = `POST /your-webhook-url HTTP/1.1
-Host: your-server.com
-Content-Type: application/json
-X-MonPay-Signature: sha256=a1b2c3d4e5f6...
-X-MonPay-Event: invoice.paid
-X-MonPay-Timestamp: 1705312501`;
+// Verify the webhook signature
+$signature = $_SERVER['HTTP_X_MONPAY_SIGNATURE'];
+$expectedSignature = hash_hmac('sha256', $payload, $webhookSecret);
 
-const verificationExample = `const crypto = require('crypto');
-
-function verifySignature(payload, signature, secret) {
-  const expectedSignature = crypto
-    .createHmac('sha256', secret)
-    .update(JSON.stringify(payload))
-    .digest('hex');
-  
-  return \`sha256=\${expectedSignature}\` === signature;
+if ($signature !== $expectedSignature) {
+    http_response_code(401);
+    echo json_encode(['error' => 'Invalid signature']);
+    exit;
 }
 
-// Express.js example
-app.post('/webhook', (req, res) => {
-  const signature = req.headers['x-monpay-signature'];
-  const isValid = verifySignature(req.body, signature, WEBHOOK_SECRET);
-  
-  if (!isValid) {
-    return res.status(401).json({ error: 'Invalid signature' });
-  }
-  
-  const { event, data } = req.body;
-  
-  switch (event) {
+// Process the webhook event
+$event = $data['event'];
+$invoiceData = $data['data'];
+
+switch ($event) {
     case 'invoice.paid':
-      // Handle successful payment
-      console.log('Payment received:', data.orderId);
-      break;
+        // Handle successful payment
+        processPayment($invoiceData);
+        break;
     case 'invoice.expired':
-      // Handle expired invoice
-      break;
-  }
-  
-  res.status(200).json({ received: true });
-});`;
+        // Handle expired invoice
+        handleExpired($invoiceData);
+        break;
+}
 
-const responseExample = `HTTP/1.1 200 OK
-Content-Type: application/json
+http_response_code(200);
+echo json_encode(['received' => true]);`;
 
-{
-  "received": true
+const javaCode = `@PostMapping("/webhook")
+public ResponseEntity<Map<String, Boolean>> handleWebhook(
+        @RequestBody String payload,
+        @RequestHeader("X-MonPay-Signature") String signature) {
+
+    // Verify signature
+    String expectedSignature = HmacUtils.hmacSha256Hex(webhookSecret, payload);
+    if (!signature.equals(expectedSignature)) {
+        return ResponseEntity.status(401).build();
+    }
+
+    JsonObject data = JsonParser.parseString(payload).getAsJsonObject();
+    String event = data.get("event").getAsString();
+
+    switch (event) {
+        case "invoice.paid":
+            processPayment(data.getAsJsonObject("data"));
+            break;
+        case "invoice.expired":
+            handleExpired(data.getAsJsonObject("data"));
+            break;
+    }
+
+    Map<String, Boolean> response = new HashMap<>();
+    response.put("received", true);
+    return ResponseEntity.ok(response);
 }`;
 
 export default function MiniAppWebhookPage() {
@@ -72,190 +66,45 @@ export default function MiniAppWebhookPage() {
   const isMn = language === "mn";
 
   return (
-    <article className="max-w-3xl">
-      <h1 className="text-3xl font-bold text-foreground mb-2">Payment Web Hook</h1>
-      <p className="text-muted-foreground mb-8">
-        {isMn
-          ? "Төлбөрийн мэдэгдэл хүлээн авах webhook тохиргоо"
-          : "Receive real-time payment notifications via webhook"}
-      </p>
-
-      {/* Overview */}
-      <section className="mb-10">
-        <h2 className="text-xl font-semibold text-primary mb-3">
-          {isMn ? "Тайлбар" : "Overview"}
-        </h2>
-        <p className="text-foreground/80 leading-relaxed mb-4">
-          {isMn
-            ? "Webhook нь төлбөрийн төлөв өөрчлөгдөх үед таны серверт POST хүсэлт илгээж мэдэгдэл хүлээн авах боломжийг олгоно. Та webhook URL-г мерчант бүртгэлдээ тохируулах хэрэгтэй."
-            : "Webhooks allow you to receive real-time notifications when payment events occur by sending POST requests to your server. You need to configure your webhook URL in your merchant settings."}
-        </p>
-        <div className="bg-primary/5 border border-primary/20 rounded-lg px-4 py-3 mb-4">
-          <p className="text-sm font-medium text-primary">
-            {isMn
-              ? "Чухал: Webhook хүлээн авсан бол 200 OK хариу буцаана. Бусад тохиолдолд систем дахин илгээх оролдлого хийнэ."
-              : "Important: Always return 200 OK when you successfully receive a webhook. Otherwise, the system will retry delivery."}
-          </p>
-        </div>
-      </section>
-
-      {/* Webhook Endpoint */}
-      <section className="mb-10">
-        <h2 className="text-xl font-semibold text-primary mb-4">
-          {isMn ? "Webhook хүлээн авах" : "Webhook Delivery"}
-        </h2>
-        <div className="border border-border rounded-lg overflow-hidden">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="bg-muted/50">
-                <th className="text-left px-4 py-3 font-medium text-foreground">Method</th>
-                <th className="text-left px-4 py-3 font-medium text-foreground">URL</th>
-                <th className="text-left px-4 py-3 font-medium text-foreground">Content-Type</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="px-4 py-3">
-                  <span className="inline-block px-2 py-0.5 rounded text-xs font-bold bg-green-100 text-green-700">POST</span>
-                </td>
-                <td className="px-4 py-3 font-mono text-xs text-foreground/70">{isMn ? "Таны тохируулсан webhook URL" : "Your configured webhook URL"}</td>
-                <td className="px-4 py-3 font-mono text-xs text-foreground/70">application/json</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* Header Fields */}
-      <section className="mb-10">
-        <h2 className="text-xl font-semibold text-primary mb-4">
-          {isMn ? "Header талбарууд" : "Header Fields"}
-        </h2>
-        <div className="border border-border rounded-lg overflow-hidden mb-4">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="bg-muted/50">
-                <th className="text-left px-4 py-3 font-medium text-foreground">Header</th>
-                <th className="text-left px-4 py-3 font-medium text-foreground">{isMn ? "Тайлбар" : "Description"}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              <tr className="hover:bg-muted/30 transition-colors">
-                <td className="px-4 py-3 font-mono text-xs">X-MonPay-Signature</td>
-                <td className="px-4 py-3 text-foreground/80">{isMn ? "HMAC SHA-256 гарын үсэг" : "HMAC SHA-256 signature for verification"}</td>
-              </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
-                <td className="px-4 py-3 font-mono text-xs">X-MonPay-Event</td>
-                <td className="px-4 py-3 text-foreground/80">{isMn ? "Event-ийн төрөл (invoice.paid, invoice.expired)" : "Event type (invoice.paid, invoice.expired)"}</td>
-              </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
-                <td className="px-4 py-3 font-mono text-xs">X-MonPay-Timestamp</td>
-                <td className="px-4 py-3 text-foreground/80">{isMn ? "Unix timestamp (секундээр)" : "Unix timestamp (seconds)"}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <CodeBlock title="HTTP" code={webhookHeaders} />
-      </section>
-
-      {/* Event Payload */}
-      <section className="mb-10">
-        <h2 className="text-xl font-semibold text-primary mb-4">
-          {isMn ? "Event payload жишээ" : "Event Payload Example"}
-        </h2>
-        <CodeBlock title="JSON" code={webhookPayload} />
-
-        <div className="border border-border rounded-lg overflow-hidden mt-4">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="bg-muted/50">
-                <th className="text-left px-4 py-3 font-medium text-foreground">{isMn ? "Талбар" : "Field"}</th>
-                <th className="text-left px-4 py-3 font-medium text-foreground">{isMn ? "Төрөл" : "Type"}</th>
-                <th className="text-left px-4 py-3 font-medium text-foreground">{isMn ? "Тайлбар" : "Description"}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              <tr className="hover:bg-muted/30 transition-colors">
-                <td className="px-4 py-3 font-mono text-xs">event</td>
-                <td className="px-4 py-3 text-foreground/70">string</td>
-                <td className="px-4 py-3 text-foreground/80">{isMn ? "Event-ийн төрөл" : "Event type"}</td>
-              </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
-                <td className="px-4 py-3 font-mono text-xs">data</td>
-                <td className="px-4 py-3 text-foreground/70">object</td>
-                <td className="px-4 py-3 text-foreground/80">{isMn ? "Нэхэмжлэхийн мэдээлэл" : "Invoice data object"}</td>
-              </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
-                <td className="px-4 py-3 font-mono text-xs">timestamp</td>
-                <td className="px-4 py-3 text-foreground/70">string</td>
-                <td className="px-4 py-3 text-foreground/80">{isMn ? "Event-ийн цаг (ISO 8601)" : "Event timestamp (ISO 8601)"}</td>
-              </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
-                <td className="px-4 py-3 font-mono text-xs">signature</td>
-                <td className="px-4 py-3 text-foreground/70">string</td>
-                <td className="px-4 py-3 text-foreground/80">{isMn ? "HMAC SHA-256 гарын үсэг" : "HMAC SHA-256 signature"}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* Signature Verification */}
-      <section className="mb-10">
-        <h2 className="text-xl font-semibold text-primary mb-4">
-          {isMn ? "Гарын үсэг баталгаажуулах" : "Signature Verification"}
-        </h2>
-        <p className="text-foreground/80 leading-relaxed mb-4">
-          {isMn
-            ? "Webhook хүлээн авах үед X-MonPay-Signature header-г ашиглан хүсэлт жинхэнэ MonPay-с ирсэн эсэхийг баталгаажуулах хэрэгтэй."
-            : "When receiving a webhook, you should verify the X-MonPay-Signature header to ensure the request genuinely came from MonPay."}
-        </p>
-        <CodeBlock title="JavaScript (Node.js)" code={verificationExample} />
-      </section>
-
-      {/* Expected Response */}
-      <section className="mb-10">
-        <h2 className="text-xl font-semibold text-primary mb-4">
-          {isMn ? "Хариулт" : "Expected Response"}
-        </h2>
-        <p className="text-foreground/80 leading-relaxed mb-4">
-          {isMn
-            ? "Webhook амжилттай хүлээн авсан бол 200 OK хариу буцаана уу:"
-            : "Return a 200 OK response when you successfully process the webhook:"}
-        </p>
-        <CodeBlock title="HTTP" code={responseExample} />
-      </section>
-
-      {/* Event Types */}
-      <section>
-        <h2 className="text-xl font-semibold text-primary mb-4">
-          {isMn ? "Event-ийн төрлүүд" : "Event Types"}
-        </h2>
-        <div className="border border-border rounded-lg overflow-hidden">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="bg-muted/50">
-                <th className="text-left px-4 py-3 font-medium text-foreground">Event</th>
-                <th className="text-left px-4 py-3 font-medium text-foreground">{isMn ? "Тайлбар" : "Description"}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              <tr className="hover:bg-muted/30 transition-colors">
-                <td className="px-4 py-3 font-mono text-xs">invoice.paid</td>
-                <td className="px-4 py-3 text-foreground/80">{isMn ? "Нэхэмжлэх амжилттай төлөгдсөн" : "Invoice has been successfully paid"}</td>
-              </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
-                <td className="px-4 py-3 font-mono text-xs">invoice.expired</td>
-                <td className="px-4 py-3 text-foreground/80">{isMn ? "Нэхэмжлэхийн хугацаа дууссан" : "Invoice has expired without payment"}</td>
-              </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
-                <td className="px-4 py-3 font-mono text-xs">invoice.cancelled</td>
-                <td className="px-4 py-3 text-foreground/80">{isMn ? "Нэхэмжлэх цуцлагдсан" : "Invoice has been cancelled"}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </article>
+    <ApiDocTemplate
+      sectionTitle="Mini App"
+      pageTitle="Payment web hook"
+      description={
+        isMn
+          ? "Төлбөр амжилттай хийгдсэн тохиолдолд таны тохируулсан webhook URL руу POST хүсэлт илгээгдэнэ. Webhook-ийг хүлээн авч, гарын үсгийг баталгаажуулж, 200 OK хариу буцаана уу."
+          : "When a payment is completed, a POST request will be sent to your configured webhook URL. Receive the webhook, verify the signature, and return 200 OK."
+      }
+      codeTabs={[
+        { label: "PHP", code: phpCode },
+        { label: "JAVA", code: javaCode },
+      ]}
+      endpointInfo={[
+        { key: "Method", value: "POST" },
+        { key: "URL", value: isMn ? "Таны тохируулсан webhook URL (redirectUri)" : "Your configured webhook URL (redirectUri)" },
+        { key: "Content-Type", value: "application/json" },
+      ]}
+      responseTables={[
+        {
+          title: isMn ? "Webhook header талбарууд" : "Webhook Header Fields",
+          rows: [
+            { name: "X-MonPay-Signature", type: "string", description: isMn ? "HMAC SHA-256 гарын үсэг" : "HMAC SHA-256 signature for verification" },
+            { name: "X-MonPay-Event", type: "string", description: isMn ? "Event-ийн төрөл (invoice.paid, invoice.expired)" : "Event type (invoice.paid, invoice.expired)" },
+            { name: "X-MonPay-Timestamp", type: "string", description: isMn ? "Unix timestamp (секундээр)" : "Unix timestamp (seconds)" },
+          ],
+        },
+        {
+          title: isMn ? "Payload параметрүүд" : "Payload Parameters",
+          rows: [
+            { name: "event", type: "string", description: isMn ? "Event-ийн төрөл" : "Event type" },
+            { name: "data", type: "object", description: isMn ? "Нэхэмжлэхийн мэдээлэл" : "Invoice data object" },
+            { name: "data.id", type: "string", description: isMn ? "Нэхэмжлэхийн ID" : "Invoice ID" },
+            { name: "data.amount", type: "number", description: isMn ? "Төлбөрийн дүн" : "Payment amount" },
+            { name: "data.status", type: "string", description: isMn ? "Төлөв (PAID)" : "Status (PAID)" },
+            { name: "timestamp", type: "string", description: isMn ? "Event-ийн цаг (ISO 8601)" : "Event timestamp (ISO 8601)" },
+            { name: "signature", type: "string", description: isMn ? "HMAC SHA-256 гарын үсэг" : "HMAC SHA-256 signature" },
+          ],
+        },
+      ]}
+    />
   );
 }
