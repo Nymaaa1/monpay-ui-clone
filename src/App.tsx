@@ -8,6 +8,11 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import Home from "./pages/Home";
 import DocsLayout from "./components/DocsLayout";
 import MiniAppPage from "./pages/docs/MiniAppPage";
+import MiniAppTokenPage from "./pages/docs/MiniAppTokenPage";
+import MiniAppUserInfoPage from "./pages/docs/MiniAppUserInfoPage";
+import MiniAppCreateInvoicePage from "./pages/docs/MiniAppCreateInvoicePage";
+import MiniAppCheckInvoicePage from "./pages/docs/MiniAppCheckInvoicePage";
+import MiniAppWebhookPage from "./pages/docs/MiniAppWebhookPage";
 import MerchantQrPage from "./pages/docs/MerchantQrPage";
 import UserQrPage from "./pages/docs/UserQrPage";
 import DeepLinkPage from "./pages/docs/DeepLinkPage";
@@ -18,7 +23,6 @@ import HelpPage from "./pages/docs/HelpPage";
 import PrivacyPage from "./pages/docs/PrivacyPage";
 import MerchantWebPage from "./pages/docs/MerchantWebPage";
 import DocSubPage from "./pages/docs/DocSubPage";
-import MiniAppTokenPage from "./pages/docs/MiniAppTokenPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -36,10 +40,10 @@ const App = () => (
               {/* Mini App */}
               <Route path="mini-app" element={<MiniAppPage />} />
               <Route path="mini-app/token" element={<MiniAppTokenPage />} />
-              <Route path="mini-app/user-info" element={<DocSubPage section="mini-app" page="user-info" />} />
-              <Route path="mini-app/create-invoice" element={<DocSubPage section="mini-app" page="create-invoice" />} />
-              <Route path="mini-app/check-invoice" element={<DocSubPage section="mini-app" page="check-invoice" />} />
-              <Route path="mini-app/webhook" element={<DocSubPage section="mini-app" page="webhook" />} />
+              <Route path="mini-app/user-info" element={<MiniAppUserInfoPage />} />
+              <Route path="mini-app/create-invoice" element={<MiniAppCreateInvoicePage />} />
+              <Route path="mini-app/check-invoice" element={<MiniAppCheckInvoicePage />} />
+              <Route path="mini-app/webhook" element={<MiniAppWebhookPage />} />
               {/* Merchant QR */}
               <Route path="merchant-qr" element={<MerchantQrPage />} />
               <Route path="merchant-qr/token" element={<DocSubPage section="merchant-qr" page="token" />} />
