@@ -1,35 +1,5 @@
 import { useTranslation } from "@/context/LanguageContext";
-import { useState } from "react";
-import { Check, Copy } from "lucide-react";
-
-function CodeBlock({ title, code }: { title: string; code: string }) {
-  const { t } = useTranslation();
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  return (
-    <div className="rounded-lg overflow-hidden border border-border mb-4">
-      <div className="flex items-center justify-between bg-[hsl(230,25%,12%)] px-4 py-2">
-        <span className="text-xs font-mono text-white/60">{title}</span>
-        <button
-          onClick={handleCopy}
-          className="flex items-center gap-1.5 text-xs text-white/50 hover:text-white transition-colors"
-        >
-          {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-          {copied ? t("docs.miniApp.copySuccess") : t("docs.miniApp.copy")}
-        </button>
-      </div>
-      <pre className="bg-[hsl(230,25%,8%)] text-[hsl(187,94%,75%)] text-sm p-4 overflow-x-auto font-mono leading-relaxed">
-        <code>{code}</code>
-      </pre>
-    </div>
-  );
-}
+import CodeBlock from "@/components/CodeBlock";
 
 const tokenRequestCode = `POST /v2/oauth/token HTTP/1.1
 Host: z-wallet.monpay.mn
@@ -58,8 +28,7 @@ const errorResponseCode = `{
 }`;
 
 export default function MiniAppTokenPage() {
-  const { t, language } = useTranslation();
-
+  const { language } = useTranslation();
   const isMn = language === "mn";
 
   return (
@@ -169,13 +138,11 @@ export default function MiniAppTokenPage() {
         <h2 className="text-xl font-semibold text-primary mb-4">
           {isMn ? "Хариултын жишээ" : "Response Example"}
         </h2>
-
         <h3 className="text-base font-medium text-foreground mb-2">
           {isMn ? "Амжилттай хариулт" : "Success Response"} <span className="text-xs font-mono text-green-600">200 OK</span>
         </h3>
         <CodeBlock title="JSON" code={tokenResponseCode} />
 
-        {/* Response fields */}
         <div className="border border-border rounded-lg overflow-hidden mt-4 mb-6">
           <table className="w-full text-sm">
             <thead>
@@ -226,10 +193,7 @@ export default function MiniAppTokenPage() {
             ? "Авсан access token-г API хүсэлтийн Authorization header-т дараах байдлаар оруулна:"
             : "Include the obtained access token in the Authorization header of your API requests:"}
         </p>
-        <CodeBlock
-          title="HTTP Header"
-          code={`Authorization: Bearer {access_token}`}
-        />
+        <CodeBlock title="HTTP Header" code={`Authorization: Bearer {access_token}`} />
       </section>
 
       {/* Error codes */}
