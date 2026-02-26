@@ -25,6 +25,12 @@ import DeepLinkCreateInvoicePage from "./pages/docs/DeepLinkCreateInvoicePage";
 import DeepLinkCheckInvoicePage from "./pages/docs/DeepLinkCheckInvoicePage";
 import DeepLinkWebhookPage from "./pages/docs/DeepLinkWebhookPage";
 import TanCodePage from "./pages/docs/TanCodePage";
+import TanCodeCustomerPage from "./pages/docs/TanCodeCustomerPage";
+import TanCodeRewardPage from "./pages/docs/TanCodeRewardPage";
+import TanCodeSellPage from "./pages/docs/TanCodeSellPage";
+import TanCodeSellConfirmPage from "./pages/docs/TanCodeSellConfirmPage";
+import TanCodeSellCardPage from "./pages/docs/TanCodeSellCardPage";
+import TanCodeTransactionPage from "./pages/docs/TanCodeTransactionPage";
 import UxGuidePage from "./pages/docs/UxGuidePage";
 import TermsPage from "./pages/docs/TermsPage";
 import HelpPage from "./pages/docs/HelpPage";
@@ -70,12 +76,12 @@ const App = () => (
               <Route path="deep-link/webhook" element={<DeepLinkWebhookPage />} />
               {/* TAN Code */}
               <Route path="tan-code" element={<TanCodePage />} />
-              <Route path="tan-code/customer" element={<DocSubPage section="tan-code" page="customer" />} />
-              <Route path="tan-code/reward" element={<DocSubPage section="tan-code" page="reward" />} />
-              <Route path="tan-code/sell" element={<DocSubPage section="tan-code" page="sell" />} />
-              <Route path="tan-code/sell-confirm" element={<DocSubPage section="tan-code" page="sell-confirm" />} />
-              <Route path="tan-code/sell-card" element={<DocSubPage section="tan-code" page="sell-card" />} />
-              <Route path="tan-code/transaction" element={<DocSubPage section="tan-code" page="transaction" />} />
+              <Route path="tan-code/customer" element={<TanCodeCustomerPage />} />
+              <Route path="tan-code/reward" element={<TanCodeRewardPage />} />
+              <Route path="tan-code/sell" element={<TanCodeSellPage />} />
+              <Route path="tan-code/sell-confirm" element={<TanCodeSellConfirmPage />} />
+              <Route path="tan-code/sell-card" element={<TanCodeSellCardPage />} />
+              <Route path="tan-code/transaction" element={<TanCodeTransactionPage />} />
               {/* Standalone */}
               <Route path="ux-guide" element={<UxGuidePage />} />
               <Route path="terms" element={<TermsPage />} />
