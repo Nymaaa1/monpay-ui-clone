@@ -32,16 +32,16 @@ export default function Partners() {
   return (
     <section className="py-20 bg-background">
       <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-2xl font-bold text-foreground mb-12 text-center lg:text-left">
+        <h2 className="text-2xl font-bold text-foreground mb-14 text-center lg:text-left tracking-tight">
           {t("partners.title")}
         </h2>
-        <div className="flex flex-wrap items-center justify-center gap-8 lg:gap-12">
+        <div className="flex flex-wrap items-center justify-center gap-10 lg:gap-14">
           {logos.map((logo) => (
             <img
               key={logo.alt}
               src={logo.src}
               alt={logo.alt}
-              className="h-10 md:h-12 object-contain grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100"
+              className="h-9 md:h-11 object-contain grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100"
               loading="lazy"
             />
           ))}

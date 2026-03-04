@@ -83,7 +83,7 @@ export default function DocsSidebar() {
 
   return (
     <aside className="w-64 shrink-0 border-r border-border bg-background overflow-y-auto h-[calc(100vh-64px)] sticky top-16 hidden lg:block">
-      <nav className="py-4 px-2">
+      <nav className="py-5 px-3">
         {sidebarGroups.map((group) => (
           <SidebarGroupItem
             key={group.basePath}
@@ -92,21 +92,23 @@ export default function DocsSidebar() {
             t={t}
           />
         ))}
-        {standaloneLinks.map((link) => (
-          <NavLink
-            key={link.path}
-            to={link.path}
-            className={({ isActive }) =>
-              `block px-4 py-2.5 text-xs font-semibold tracking-wide transition-colors ${
-                isActive
-                  ? "text-primary"
-                  : "text-muted-foreground hover:text-foreground"
-              }`
-            }
-          >
-            {t(link.labelKey)}
-          </NavLink>
-        ))}
+        <div className="mt-2 pt-2 border-t border-border">
+          {standaloneLinks.map((link) => (
+            <NavLink
+              key={link.path}
+              to={link.path}
+              className={({ isActive }) =>
+                `block px-4 py-2.5 text-xs font-semibold tracking-wide rounded-lg transition-colors ${
+                  isActive
+                    ? "text-primary bg-accent"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                }`
+              }
+            >
+              {t(link.labelKey)}
+            </NavLink>
+          ))}
+        </div>
       </nav>
     </aside>
   );
@@ -125,24 +127,24 @@ function SidebarGroupItem({
   const [open, setOpen] = useState(isGroupActive);
 
   return (
-    <div className="mb-1">
+    <div className="mb-0.5">
       <button
         onClick={() => setOpen(!open)}
-        className={`w-full flex items-center justify-between px-4 py-2.5 text-xs font-semibold tracking-wide transition-colors ${
+        className={`w-full flex items-center justify-between px-4 py-2.5 text-xs font-semibold tracking-wide rounded-lg transition-colors ${
           isGroupActive
-            ? "text-primary"
-            : "text-muted-foreground hover:text-foreground"
+            ? "text-primary bg-accent"
+            : "text-muted-foreground hover:text-foreground hover:bg-muted"
         }`}
       >
         <span>{t(group.labelKey)}</span>
         {open ? (
-          <ChevronDown className="w-4 h-4" />
+          <ChevronDown className="w-3.5 h-3.5" />
         ) : (
-          <ChevronRight className="w-4 h-4" />
+          <ChevronRight className="w-3.5 h-3.5" />
         )}
       </button>
       {open && (
-        <div className="ml-4 border-l border-border">
+        <div className="ml-4 mt-0.5 border-l border-border/60">
           {group.children.map((child) => {
             const isActive = currentPath === child.path;
             return (
