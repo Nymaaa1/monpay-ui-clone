@@ -6,23 +6,23 @@ export default function Hero() {
   const { t } = useTranslation();
 
   return (
-    <section className="hero-gradient relative min-h-[600px] lg:min-h-[700px] flex items-center overflow-hidden">
-      {/* Decorative circles */}
-      <div className="absolute top-20 right-20 w-96 h-96 rounded-full bg-white/5 blur-3xl" />
-      <div className="absolute bottom-0 left-1/3 w-[600px] h-[600px] rounded-full bg-secondary/10 blur-3xl" />
+    <section className="hero-gradient relative min-h-[620px] lg:min-h-[680px] flex items-center overflow-hidden">
+      {/* Soft decorative blurs */}
+      <div className="absolute top-10 right-10 w-[500px] h-[500px] rounded-full bg-white/[0.04] blur-3xl" />
+      <div className="absolute -bottom-20 left-1/4 w-[600px] h-[600px] rounded-full bg-secondary/[0.08] blur-3xl" />
 
-      <div className="max-w-7xl mx-auto px-6 pt-24 pb-16 w-full flex flex-col lg:flex-row items-center gap-12">
+      <div className="max-w-7xl mx-auto px-6 pt-28 pb-20 w-full flex flex-col lg:flex-row items-center gap-16">
         {/* Left text */}
         <div className="flex-1 z-10">
-          <h1 className="text-white text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-6">
+          <h1 className="text-white text-3xl md:text-4xl lg:text-[44px] font-bold leading-tight tracking-tight mb-6">
             {t("hero.title")}
           </h1>
-          <p className="text-white/80 text-base md:text-lg mb-8 max-w-lg">
+          <p className="text-white/75 text-base md:text-lg leading-relaxed mb-10 max-w-md">
             {t("hero.subtitle")}
           </p>
           <Link
             to="/guide/mini-app"
-            className="inline-block border border-white/60 text-white px-8 py-3 rounded hover:bg-white/10 transition-colors text-sm font-medium"
+            className="inline-block border border-white/40 text-white px-8 py-3 rounded-xl hover:bg-white/10 hover:border-white/60 transition-all duration-200 text-sm font-medium"
           >
             {t("hero.cta")}
           </Link>
@@ -39,8 +39,8 @@ export default function Hero() {
             />
             {/* Play button overlay */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-16 h-16 rounded-full bg-secondary/80 flex items-center justify-center cursor-pointer hover:bg-secondary transition-colors">
-                <div className="w-0 h-0 border-l-[12px] border-l-white border-y-[8px] border-y-transparent ml-1" />
+              <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center cursor-pointer hover:bg-white/30 transition-all duration-200 shadow-lg">
+                <div className="w-0 h-0 border-l-[14px] border-l-white border-y-[9px] border-y-transparent ml-1" />
               </div>
             </div>
           </div>
@@ -49,8 +49,8 @@ export default function Hero() {
 
       {/* Bottom curve */}
       <div className="absolute bottom-0 left-0 right-0">
-        <svg viewBox="0 0 1440 120" fill="none" className="w-full">
-          <path d="M0,120 Q720,0 1440,120 L1440,120 L0,120 Z" fill="white" />
+        <svg viewBox="0 0 1440 100" fill="none" className="w-full" preserveAspectRatio="none">
+          <path d="M0,100 Q720,0 1440,100 L1440,100 L0,100 Z" fill="hsl(0 0% 100%)" />
         </svg>
       </div>
     </section>

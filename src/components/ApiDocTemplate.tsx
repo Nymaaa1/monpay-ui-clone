@@ -19,22 +19,15 @@ interface ParamRow {
 }
 
 interface ApiDocTemplateProps {
-  /** Parent section title, e.g. "Mini App" */
   sectionTitle: string;
-  /** Sub-page title, e.g. "User Info" */
   pageTitle: string;
-  /** Description paragraph */
   description: string;
-  /** Tabbed code examples (PHP, JAVA, cURL, etc.) */
   codeTabs: CodeTab[];
-  /** Simple 2-column key-value endpoint info rows */
   endpointInfo: KeyValueRow[];
-  /** Optional response parameter tables */
   responseTables?: {
     title?: string;
     rows: ParamRow[];
   }[];
-  /** Optional additional sections after tables */
   children?: React.ReactNode;
 }
 
@@ -51,26 +44,26 @@ export default function ApiDocTemplate({
 
   return (
     <article className="max-w-none">
-      {/* Parent section title */}
-      <h1 className="text-4xl font-bold text-primary mb-4">{sectionTitle}</h1>
+      {/* Section title */}
+      <h1 className="text-3xl font-bold text-primary mb-3 tracking-tight">{sectionTitle}</h1>
 
       {/* Sub-page title */}
-      <h4 className="text-2xl font-semibold text-foreground mb-3">{pageTitle}</h4>
+      <h4 className="text-xl font-semibold text-foreground mb-3">{pageTitle}</h4>
 
       {/* Description */}
-      <p className="text-foreground/80 leading-relaxed mb-6">{description}</p>
+      <p className="text-muted-foreground leading-relaxed mb-8">{description}</p>
 
       {/* Tabbed code block */}
       {codeTabs.length > 0 && (
         <div className="mb-8">
-          <div className="flex border-b border-border">
+          <div className="flex border-b border-border gap-1">
             {codeTabs.map((tab, i) => (
               <button
                 key={tab.label}
                 onClick={() => setActiveTab(i)}
-                className={`px-4 py-2 text-sm font-medium transition-colors ${
+                className={`px-4 py-2 text-xs font-medium transition-all duration-200 ${
                   activeTab === i
-                    ? "bg-[hsl(230,25%,12%)] text-white rounded-t-lg"
+                    ? "bg-monpay-dark text-white rounded-t-xl"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -82,15 +75,15 @@ export default function ApiDocTemplate({
         </div>
       )}
 
-      {/* Endpoint info — simple 2-column key-value table */}
+      {/* Endpoint info table */}
       {endpointInfo.length > 0 && (
-        <div className="border border-border rounded-lg overflow-hidden mb-8">
+        <div className="border border-border rounded-2xl overflow-hidden mb-8 shadow-card">
           <table className="w-full text-sm">
             <tbody className="divide-y divide-border">
               {endpointInfo.map((row) => (
-                <tr key={row.key} className="hover:bg-muted/30 transition-colors">
-                  <td className="px-4 py-3 font-medium text-foreground w-1/3">{row.key}</td>
-                  <td className="px-4 py-3 text-foreground/80 font-mono text-xs">{row.value}</td>
+                <tr key={row.key} className="hover:bg-muted/40 transition-colors">
+                  <td className="px-5 py-3.5 font-medium text-foreground w-1/3">{row.key}</td>
+                  <td className="px-5 py-3.5 text-muted-foreground font-mono text-xs">{row.value}</td>
                 </tr>
               ))}
             </tbody>
@@ -104,21 +97,21 @@ export default function ApiDocTemplate({
           {table.title && (
             <h4 className="text-lg font-semibold text-foreground mb-3">{table.title}</h4>
           )}
-          <div className="border border-border rounded-lg overflow-hidden">
+          <div className="border border-border rounded-2xl overflow-hidden shadow-card">
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-muted/50">
-                  <th className="text-left px-4 py-3 font-medium text-foreground">Параметр</th>
-                  <th className="text-left px-4 py-3 font-medium text-foreground">Төрөл</th>
-                  <th className="text-left px-4 py-3 font-medium text-foreground">Тайлбар</th>
+                  <th className="text-left px-5 py-3.5 font-medium text-foreground">Параметр</th>
+                  <th className="text-left px-5 py-3.5 font-medium text-foreground">Төрөл</th>
+                  <th className="text-left px-5 py-3.5 font-medium text-foreground">Тайлбар</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {table.rows.map((row) => (
                   <tr key={row.name} className="hover:bg-muted/30 transition-colors">
-                    <td className="px-4 py-3 font-mono text-xs">{row.name}</td>
-                    <td className="px-4 py-3 text-foreground/70">{row.type}</td>
-                    <td className="px-4 py-3 text-foreground/80">{row.description}</td>
+                    <td className="px-5 py-3 font-mono text-xs text-primary">{row.name}</td>
+                    <td className="px-5 py-3 text-muted-foreground">{row.type}</td>
+                    <td className="px-5 py-3 text-foreground/80">{row.description}</td>
                   </tr>
                 ))}
               </tbody>

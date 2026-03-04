@@ -9,7 +9,9 @@ export default function Header() {
   const [langOpen, setLangOpen] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === "/";
-  const headerBg = isHome ? "absolute top-0 left-0" : "fixed top-0 left-0 right-0 bg-monpay-dark";
+  const headerBg = isHome
+    ? "absolute top-0 left-0 right-0"
+    : "fixed top-0 left-0 right-0 bg-monpay-dark";
 
   const navItems = [
     { label: t("nav.openApi"), to: "/guide/mini-app" },
@@ -20,17 +22,15 @@ export default function Header() {
 
   return (
     <header className={`w-full z-50 ${headerBg}`}>
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 h-16">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-              <span className="text-white font-bold text-xs">M</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-white text-xs font-medium tracking-wider opacity-80">monpay</span>
-              <span className="text-white text-lg font-semibold -mt-1">developers</span>
-            </div>
+        <Link to="/" className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg shadow-primary/20">
+            <span className="text-white font-bold text-sm">M</span>
+          </div>
+          <div className="flex flex-col leading-tight">
+            <span className="text-white/70 text-[10px] font-medium tracking-widest uppercase">monpay</span>
+            <span className="text-white text-base font-semibold -mt-0.5">developers</span>
           </div>
         </Link>
 
@@ -40,7 +40,7 @@ export default function Header() {
             <Link
               key={item.to}
               to={item.to}
-              className="text-white/90 hover:text-white text-sm font-medium transition-colors"
+              className="text-white/80 hover:text-white text-sm font-medium transition-colors duration-200"
             >
               {item.label}
             </Link>
@@ -49,21 +49,21 @@ export default function Header() {
           <div className="relative">
             <button
               onClick={() => setLangOpen(!langOpen)}
-              className="text-white/90 hover:text-white text-sm font-medium flex items-center gap-1 transition-colors"
+              className="text-white/80 hover:text-white text-sm font-medium flex items-center gap-1 transition-colors"
             >
-              {language.toUpperCase()} <ChevronDown className="w-3 h-3" />
+              {language.toUpperCase()} <ChevronDown className="w-3.5 h-3.5" />
             </button>
             {langOpen && (
-              <div className="absolute right-0 top-8 bg-white rounded-md shadow-lg py-1 min-w-[60px]">
+              <div className="absolute right-0 top-9 bg-card rounded-xl shadow-card border border-border py-1 min-w-[64px] overflow-hidden">
                 <button
                   onClick={() => { setLanguage("mn"); setLangOpen(false); }}
-                  className="block w-full text-left px-4 py-2 text-sm text-foreground hover:bg-muted"
+                  className="block w-full text-left px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
                 >
                   MN
                 </button>
                 <button
                   onClick={() => { setLanguage("en"); setLangOpen(false); }}
-                  className="block w-full text-left px-4 py-2 text-sm text-foreground hover:bg-muted"
+                  className="block w-full text-left px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
                 >
                   EN
                 </button>
@@ -83,13 +83,13 @@ export default function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-monpay-dark/95 backdrop-blur-sm border-t border-white/10 px-6 pb-6">
+        <div className="lg:hidden bg-monpay-dark/95 backdrop-blur-md border-t border-white/10 px-6 pb-6">
           {navItems.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               onClick={() => setMobileOpen(false)}
-              className="block py-3 text-white/90 hover:text-white text-sm font-medium border-b border-white/10"
+              className="block py-3 text-white/80 hover:text-white text-sm font-medium border-b border-white/5"
             >
               {item.label}
             </Link>
