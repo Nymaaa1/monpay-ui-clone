@@ -1,45 +1,82 @@
-import { Mail, Phone, MapPin, Headphones, Facebook, Twitter, Instagram, Youtube } from "lucide-react";
+import iconEmail from "@/assets/img/icon/icon-email.png";
+import iconPhone from "@/assets/img/icon/icon-phone-contact.png";
+import iconLocation from "@/assets/img/icon/icon-location-pin.png";
+import iconHeadset from "@/assets/img/icon/icon-headset.png";
 
 export default function Footer() {
   return (
-    <footer className="bg-[hsl(230,25%,12%)] text-[hsl(220,14%,75%)] text-sm">
-      <div className="max-w-6xl mx-auto px-6 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <footer
+      style={{
+        background: "linear-gradient(135deg, hsl(263,84%,55%) 0%, hsl(240,80%,58%) 35%, hsl(220,90%,56%) 60%, hsl(187,94%,43%) 100%)",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 1140,
+          margin: "0 auto",
+          padding: "40px 15px 20px",
+          color: "#fff",
+        }}
+      >
+        {/* Top row */}
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 32,
+            justifyContent: "space-between",
+            alignItems: "flex-start",
+          }}
+        >
           {/* Customer Service */}
-          <div className="space-y-3">
-            <div className="flex items-center gap-2 text-white font-semibold text-base">
-              <Headphones className="w-4 h-4" />
-              <span>Customer Service Center</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Mail className="w-3.5 h-3.5 shrink-0" />
-              <span>merchantservice@mobicom.mn</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Phone className="w-3.5 h-3.5 shrink-0" />
-              <span>+976 7577-1977</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-              <span>MobiFinance LLC, Ulaanbaatar, Mongolia</span>
-            </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <img src={iconHeadset} alt="" style={{ width: 28, height: 28, filter: "brightness(0) invert(1)" }} />
+            <span style={{ fontSize: 15, fontWeight: 600, letterSpacing: 0.3 }}>
+              Хэрэглэгчийн үйлчилгээний төв
+            </span>
           </div>
 
-          {/* Social */}
-          <div className="flex items-end md:justify-center gap-4">
-            <a href="#" className="hover:text-white transition-colors"><Facebook className="w-4 h-4" /></a>
-            <a href="#" className="hover:text-white transition-colors"><Twitter className="w-4 h-4" /></a>
-            <a href="#" className="hover:text-white transition-colors"><Instagram className="w-4 h-4" /></a>
-            <a href="#" className="hover:text-white transition-colors"><Youtube className="w-4 h-4" /></a>
+          {/* Email */}
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <img src={iconEmail} alt="" style={{ width: 18, height: 18, filter: "brightness(0) invert(1)" }} />
+            <span style={{ fontSize: 13 }}>merchantservice@mobicom.mn</span>
           </div>
 
-          {/* Empty for balance */}
-          <div />
+          {/* Phone */}
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <img src={iconPhone} alt="" style={{ width: 18, height: 18, filter: "brightness(0) invert(1)" }} />
+            <span style={{ fontSize: 13 }}>+976 7577-1977</span>
+          </div>
+
+          {/* Location */}
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <img src={iconLocation} alt="" style={{ width: 18, height: 18, filter: "brightness(0) invert(1)" }} />
+            <span style={{ fontSize: 13 }}>
+              Монгол улс, Улаанбаатар хот
+            </span>
+          </div>
         </div>
 
-        <div className="border-t border-[hsl(230,15%,20%)] mt-8 pt-5 text-center text-xs text-[hsl(220,10%,50%)]">
+        {/* Divider */}
+        <div
+          style={{
+            height: 1,
+            background: "rgba(255,255,255,0.25)",
+            margin: "24px 0 16px",
+          }}
+        />
+
+        {/* Copyright */}
+        <p
+          style={{
+            textAlign: "center",
+            fontSize: 12,
+            margin: 0,
+            opacity: 0.8,
+          }}
+        >
           ©2020 - Powered by MobiFinance. All rights reserved.
-        </div>
+        </p>
       </div>
     </footer>
   );
