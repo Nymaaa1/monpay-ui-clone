@@ -1,0 +1,250 @@
+body {
+    margin-top: 70px;
+    color: #515151;
+}
+
+a {
+    color: #3C008C;
+}
+
+a:hover {
+    color: #3C008C;
+    text-decoration: none;
+}
+
+h1, h2, h3 {
+    color: #3C008C;
+    font-weight: bold;
+}
+
+h4, h5, h6 {
+    color: #3C008C;
+    font-family: Nunito, Roboto, sans-serif;
+    font-weight: 100;
+}
+
+.sidebarMenu {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+#sidebar {
+    position: fixed;
+    width: 300px;
+    left: 80px;
+    right: 0;
+    top: 120px;
+}
+
+@media (max-width: 991px) {
+    #sidebar {
+        left: unset;
+        top: unset;
+        right: unset;
+        position: relative;
+        margin: 0 auto;
+        padding: 15px 0;
+    }
+    #sidebar.active {
+        margin-left: 0;
+    }
+}
+
+.sidebar-layout #sidebar .sidebar-header {
+    margin-top: 0;
+}
+
+.metismenu li{
+    padding: 5px 0;
+}
+.metismenu li > a {
+    display: block;
+    color: #586069;
+    font-size: 16px;
+    padding: 0 20px;
+    font-weight: bold;
+}
+.metismenu li.active a {
+    color: #3C008C;
+}
+.metismenu li ul {
+    position: relative;
+    padding-left: 20px;
+    list-style-type: none;
+}
+.metismenu li ul::before {
+    top: 0;
+    bottom: 0;
+    left: 20px;
+    content: '';
+    position: absolute;
+    border-left: 1px solid #3C008C;
+}
+.metismenu li ul li a {
+    font-weight: normal;
+    position: relative;
+    font-size: 15px;
+    color: #aaa !important;
+}
+.metismenu li ul li a:hover,
+.metismenu li ul li.active a{
+    color: #3C008C !important;
+}
+.metismenu li ul li.active a::before {
+    content: "";
+    left: -3px;
+    height: 8px;
+    width: 8px;
+    top: 8px;
+    z-index: 1;
+    position: absolute;
+    background-color: #3C008C;
+    border-radius: 50%;
+}
+
+.metismenu .has-arrow {
+
+}
+
+.metismenu .has-arrow::after {
+    width: 10px;
+    height: 10px;
+    color: #3C008C;
+    right: 20px;
+    border-width: 2px 0 0 2px;
+}
+
+#toTop{
+    position: fixed;
+    bottom: 45px;
+    right: 40px;
+    cursor: pointer;
+    display: none;
+}
+
+#docHeader {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 10;
+    background-image: linear-gradient(to right, #9650FF, #00E6FF);
+}
+
+.code-toolbar {
+    font-size: 14px;
+}
+
+.navbar {
+    padding: 15px 90px;
+}
+
+.content {
+    min-height: 800px;
+    padding:  30px 100px 50px 430px;
+}
+
+@media (max-width: 991px) {
+    .content {
+        padding: 0 30px;
+    }
+}
+
+.footer-content {
+    background-image: linear-gradient(to right, #9650FF, #00E6FF);
+    padding: 30px 0;
+}
+
+.table-container {
+    margin-top: 1.5em;
+}
+
+.table-container .header {
+    color: #586069;
+    font-size: 20px;
+    font-family: Nunito, sans-serif;
+    font-weight: 400;
+}
+
+.nav-link {
+    padding: 5px 1em;
+}
+
+.nav-tabs {
+    border: none;
+}
+
+.nav-tabs .nav-link {
+    border: none;
+}
+
+.nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active {
+    color: #fff;
+    background-color: #2d2d2de0;
+}
+
+.nav-tabs .nav-link:focus, .nav-tabs .nav-link:hover {
+    border-color: #000;
+}
+
+pre[class*="language-"] {
+    margin: 0;
+}
+
+section {
+    margin-top: 30px;
+}
+
+table tbody {
+    font-weight: lighter;
+}
+
+table .table-active {
+    color: #fff;
+    background-image: linear-gradient(to right, #9650FF, #00E6FF);
+}
+
+table thead td, .table thead th {
+    font-weight: normal;
+}
+
+.sub-title {
+    font-size: 28px;
+}
+
+.nav .nav-item .nav-link.active {
+    /*animation: 2s;*/
+}
+
+.btn-back:hover, .btn-back:active, .btn-back:focus {
+    color: #586069;
+    background-color: transparent !important;
+    border: 1px solid #3C008C !important;
+    box-shadow: 0 3px 4px 0 #3C008C;
+}
+.btn-back {
+    color: #586069;
+    border: 1px solid #3C008C;
+    border-radius: 5px;
+}
+
+.btn-back > i {
+    color: #3C008C
+}
+
+.btn-next > i {
+    color: #3C008C
+}
+
+.btn-next {
+    color: #586069;
+    border: 1px solid #3C008C;
+    border-radius: 5px;
+}
+
+.btn-next:hover, .btn-next:active, .btn-next:focus {
+    color: #586069;
+    background-color: transparent !important;
+    border: 1px solid #3C008C !important;
+    box-shadow: 0 3px 4px 0 #3C008C;
+}

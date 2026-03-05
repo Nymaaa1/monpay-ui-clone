@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "@/context/LanguageContext";
 import { Menu, X, ChevronDown } from "lucide-react";
+import mainImg from "@/assets/img/logo/logo_candydevelopers.png";
 
 export default function Header() {
   const { t, language, setLanguage } = useTranslation();
@@ -25,13 +26,11 @@ export default function Header() {
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 h-16">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg shadow-primary/20">
-            <span className="text-white font-bold text-sm">M</span>
-          </div>
-          <div className="flex flex-col leading-tight">
-            <span className="text-white/70 text-[10px] font-medium tracking-widest uppercase">monpay</span>
-            <span className="text-white text-base font-semibold -mt-0.5">developers</span>
-          </div>
+          <img
+              src={mainImg}
+              alt="MonPay"
+              width={"180px"}
+            />
         </Link>
 
         {/* Desktop nav */}

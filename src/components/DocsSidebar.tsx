@@ -73,7 +73,11 @@ const standaloneLinks = [
   { labelKey: "sidebar.termsOfService", path: "/guide/terms" },
   { labelKey: "sidebar.privacyPolicy", path: "/guide/privacy" },
   { labelKey: "sidebar.helpSupport", path: "/guide/help" },
-  { labelKey: "sidebar.merchantWeb", path: "/guide/merchant-web" },
+  {
+    labelKey: "sidebar.merchantWeb",
+    path: "https://merchant.monpay.mn/",
+    external: true
+  },
 ];
 
 export default function DocsSidebar() {
@@ -94,19 +98,30 @@ export default function DocsSidebar() {
         ))}
         <div className="mt-2 pt-2 border-t border-border">
           {standaloneLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={({ isActive }) =>
-                `block px-4 py-2.5 text-xs font-semibold tracking-wide rounded-lg transition-colors ${
-                  isActive
+            link.external ? (
+              <a
+                key={link.labelKey}
+                href={link.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block px-4 py-2.5 text-xs font-semibold tracking-wide rounded-lg transition-colors text-muted-foreground hover:text-foreground hover:bg-muted"
+              >
+                {t(link.labelKey)}
+              </a>
+            ) : (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                className={({ isActive }) =>
+                  `block px-4 py-2.5 text-xs font-semibold tracking-wide rounded-lg transition-colors ${isActive
                     ? "text-primary bg-accent"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                }`
-              }
-            >
-              {t(link.labelKey)}
-            </NavLink>
+                  }`
+                }
+              >
+                {t(link.labelKey)}
+              </NavLink>
+            )
           ))}
         </div>
       </nav>
@@ -130,11 +145,10 @@ function SidebarGroupItem({
     <div className="mb-0.5">
       <button
         onClick={() => setOpen(!open)}
-        className={`w-full flex items-center justify-between px-4 py-2.5 text-xs font-semibold tracking-wide rounded-lg transition-colors ${
-          isGroupActive
-            ? "text-primary bg-accent"
-            : "text-muted-foreground hover:text-foreground hover:bg-muted"
-        }`}
+        className={`w-full flex items-center justify-between px-4 py-2.5 text-xs font-semibold tracking-wide rounded-lg transition-colors ${isGroupActive
+          ? "text-primary bg-accent"
+          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+          }`}
       >
         <span>{t(group.labelKey)}</span>
         {open ? (
@@ -151,11 +165,10 @@ function SidebarGroupItem({
               <NavLink
                 key={child.path}
                 to={child.path}
-                className={`block px-4 py-1.5 text-sm transition-colors ${
-                  isActive
-                    ? "text-primary font-medium border-l-2 border-primary -ml-px"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
+                className={`block px-4 py-1.5 text-sm transition-colors ${isActive
+                  ? "text-primary font-medium border-l-2 border-primary -ml-px"
+                  : "text-muted-foreground hover:text-foreground"
+                  }`}
               >
                 {t(child.labelKey)}
               </NavLink>

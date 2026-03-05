@@ -1,0 +1,142 @@
+body {
+    background: #ffffff no-repeat center url("/stat/img/other/home-bg.png");
+    background-size:     cover;
+    /*background-position: center;*/
+}
+
+a {
+    color: #fff;
+    transition: 500ms;
+}
+
+a:hover {
+    color: #FFFFFF;
+    transition: 500ms;
+    text-decoration: none;
+}
+
+a.active {
+    color: #FFFFFF;
+}
+
+.title-partners {
+    color: #3C008C;
+    width: 230px;
+    border-bottom: 1px solid #3C008C;
+    padding-bottom: 15px;
+}
+
+.partner-logo {
+    max-width: 140px;
+}
+
+.footer-content {
+    background-image: linear-gradient(to right, #9650FF, #00E6FF);
+    padding: 70px 0;
+}
+
+.footer-content .headset {
+    width: 36px;
+    height: 36px;
+}
+
+.footer-content .email {
+    width: 40px;
+}
+
+.footer-content .phone-contact {
+    width: 36px;
+}
+
+.footer-content .location-pin {
+    width: 26px;
+}
+
+
+.col-md-3 {
+    padding-right: 3px;
+    padding-left: 3px;
+    flex: 0 0 20%;
+}
+
+.col-16 {
+    flex: 0 0 25%;
+}
+
+#section2 {
+    min-height: 470px;
+}
+
+#section2 .card {
+    box-shadow: 0 5px 25px rgba(0, 0, 0, .175);
+    transition: 400ms;
+}
+
+#section2 .card:hover {
+    margin-top: 15px;
+    transition: 500ms;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, .175);
+}
+
+#section3 {
+    padding: 100px 0;
+}
+
+.navbar .nav-item {
+    margin-left: 20px;
+}
+
+.play-btn {
+    /*opacity: 0.8;*/
+    width: 74px;
+    position: absolute;
+    left: 43%;
+    top: 37%;
+    padding: 2px;
+    background: #fff;
+    border-radius: 50%;
+    text-align: center;
+    animation: animateBtn 2s linear infinite;
+    cursor: pointer;
+}
+
+
+.play-btn:hover {
+    opacity: 1;
+}
+
+@keyframes animateBtn {
+    0% {
+        background: #dbdbdb;
+        box-shadow: 0 0 0 0 rgba(60, 0, 140, 0.7);
+    }
+    40% {
+        background: #dbdbdb;
+        box-shadow: 0 0 0 20px rgba(255, 193, 7, 0);
+    }
+    80% {
+        background: #dbdbdb;
+        box-shadow: 0 0 0 20px rgba(255, 193, 7, 0);
+    }
+    100% {
+        background: #dbdbdb;
+        box-shadow: 0 0 0 rgba(255, 193, 7, 0);
+    }
+}
+
+#videoModal .modal-dialog {
+    position: relative;
+}
+
+#videoModal .modal-dialog .close {
+    position: absolute;
+    top: 10px;
+    right: -20px;
+    color: #fff;
+    font-size: 32px;
+    font-weight: lighter;
+}
+
+.card-body {
+    min-height: 170px;
+}

@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "@/context/LanguageContext";
-import cardImage1 from "@/assets/card-image-1.png";
-import cardImage2 from "@/assets/card-image-2.png";
-import cardImage3 from "@/assets/card-image-3.png";
-import cardImage4 from "@/assets/card-image-4.png";
-import cardImage5 from "@/assets/card-image-5.png";
+import cardImage1 from "@/assets/img/other/card-image-1.png";
+import cardImage2 from "@/assets/img/other/card-image-2.png";
+import cardImage3 from "@/assets/img/other/card-image-3.png";
+import cardImage4 from "@/assets/img/other/card-image-4.png";
+import cardImage5 from "@/assets/img/other/card-image-5.png";
 
 const cards = [
   { key: "miniApp", image: cardImage1, to: "/guide/mini-app" },
@@ -32,13 +32,13 @@ export default function APICards() {
               <img
                 src={card.image}
                 alt={t(`cards.${card.key}.title`)}
-                className="w-28 h-28 object-contain mb-5"
+                className="w-52 h-52 object-contain mb-5"
                 loading="lazy"
               />
-              <h3 className="text-primary font-semibold text-[15px] mb-2">
+              <h3 className="text-primary text-[15px] mb-2" style={{ fontSize: "16px" }}>
                 {t(`cards.${card.key}.title`)}
               </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
+              <p className="text-muted-foreground text-sm leading-relaxed" style={{ fontSize: "12px" }}>
                 {t(`cards.${card.key}.desc`)}
               </p>
             </Link>

@@ -1,16 +1,16 @@
 import { useTranslation } from "@/context/LanguageContext";
 
-import logoCodapay from "@/assets/logos/logo_codapay.png";
-import logoCu from "@/assets/logos/logo_cu.png";
-import logoTicket from "@/assets/logos/logo_ticket.png";
-import logoEbarimt from "@/assets/logos/logo_ebarimt.png";
-import logoShoppy from "@/assets/logos/logo_shoppy.png";
-import logoZeromn from "@/assets/logos/logo_zeromn.png";
-import logoQpay from "@/assets/logos/logo_qpay.png";
-import logoTomntoms from "@/assets/logos/logo_tomntoms.png";
-import logoInternom from "@/assets/logos/logo_internom.png";
-import logoHippo from "@/assets/logos/logo_hippo.png";
-import logoUbcab from "@/assets/logos/logo_ubcab.png";
+import logoCodapay from "@/assets/img/logo/logo_codapay.png";
+import logoCu from "@/assets/img/logo/logo_cu.png";
+import logoTicket from "@/assets/img/logo/logo_ticket.png";
+import logoEbarimt from "@/assets/img/logo/logo_ebarimt.png";
+import logoShoppy from "@/assets/img/logo/logo_shoppy.png";
+import logoZeromn from "@/assets/img/logo/logo_zeromn.png";
+import logoQpay from "@/assets/img/logo/logo_qpay.png";
+import logoTomntoms from "@/assets/img/logo/logo_tomntoms.png";
+import logoInternom from "@/assets/img/logo/logo_internom.png";
+import logoHippo from "@/assets/img/logo/logo_hippo.png";
+import logoUbcab from "@/assets/img/logo/logo_ubcab.png";
 
 const logos = [
   { src: logoCodapay, alt: "Codapay" },
@@ -35,13 +35,13 @@ export default function Partners() {
         <h2 className="text-2xl font-bold text-foreground mb-14 text-center lg:text-left tracking-tight">
           {t("partners.title")}
         </h2>
-        <div className="flex flex-wrap items-center justify-center gap-10 lg:gap-14">
+        <div className="flex flex-wrap items-center justify-center gap-10 lg:gap-2">
           {logos.map((logo) => (
             <img
               key={logo.alt}
               src={logo.src}
               alt={logo.alt}
-              className="h-9 md:h-11 object-contain grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100"
+              className="h-100 md:h-24"
               loading="lazy"
             />
           ))}

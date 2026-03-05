@@ -35,7 +35,6 @@ import UxGuidePage from "./pages/docs/UxGuidePage";
 import TermsPage from "./pages/docs/TermsPage";
 import HelpPage from "./pages/docs/HelpPage";
 import PrivacyPage from "./pages/docs/PrivacyPage";
-import MerchantWebPage from "./pages/docs/MerchantWebPage";
 import DocSubPage from "./pages/docs/DocSubPage";
 import NotFound from "./pages/NotFound";
 
@@ -87,7 +86,8 @@ const App = () => (
               <Route path="terms" element={<TermsPage />} />
               <Route path="privacy" element={<PrivacyPage />} />
               <Route path="help" element={<HelpPage />} />
-              <Route path="merchant-web" element={<MerchantWebPage />} />
+              {/* <Route path="merchant-web" element={<MerchantWebPage />} /> */}
+              
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>
