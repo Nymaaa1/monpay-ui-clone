@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import { useTranslation } from "@/context/LanguageContext";
 import laptopImg from "@/assets/laptop.png";
+import playButtonImg from "@/assets/img/other/play-button.png";
 
 export default function Hero() {
   const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
 
   return (
     <section className="hero-gradient relative min-h-[620px] lg:min-h-[680px] flex items-center overflow-hidden">
@@ -31,16 +34,20 @@ export default function Hero() {
         {/* Right laptop image */}
         <div className="flex-1 flex justify-center z-10">
           <div className="relative">
-            <img
+            {/* <img
               src={laptopImg}
               alt="MonPay API Platform Demo"
               className="w-full max-w-lg drop-shadow-2xl"
               loading="lazy"
-            />
-            {/* Play button overlay */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center cursor-pointer hover:bg-white/30 transition-all duration-200 shadow-lg">
-                <div className="w-0 h-0 border-l-[14px] border-l-white border-y-[9px] border-y-transparent ml-1" />
+            /> */}
+            <div className="col-md-6" style={{ position: "relative" }}>
+              <img src={laptopImg} width="100%" />
+              <div className="play-btn" onClick={() => setOpen(true)}>
+                <img src={playButtonImg} style={{ width: "100%" }}
+                  //  onclick="$('#videoModal').modal('show')"
+                  title="{{ 'Видео тоглуулах' | trans }}"
+                  // src="{{ asset('stat/img/other/play-button.png') }}"
+                  width="80px" />
               </div>
             </div>
           </div>
@@ -53,6 +60,27 @@ export default function Hero() {
           <path d="M0,100 Q720,0 1440,100 L1440,100 L0,100 Z" fill="hsl(0 0% 100%)" />
         </svg>
       </div>
+      {open && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70"
+          onClick={() => setOpen(false)} // backdrop click close
+        >
+          <div
+            className="relative w-[90%] max-w-5xl"
+            onClick={(e) => e.stopPropagation()} // video click not close
+          >
+            <div className="aspect-video">
+              <iframe
+                className="w-full h-full rounded-xl"
+                src="https://www.youtube.com/embed/sTfnv7903k0?autoplay=1"
+                allow="autoplay; encrypted-media"
+                allowFullScreen
+                title="video"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

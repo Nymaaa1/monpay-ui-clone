@@ -86,7 +86,7 @@ export default function DocsSidebar() {
   const currentPath = location.pathname;
 
   return (
-    <aside className="w-64 shrink-0 border-r border-border bg-background overflow-y-auto h-[calc(100vh-64px)] sticky top-16 hidden lg:block">
+    <aside className="w-84 shrink-0 border-r border-border bg-background overflow-y-auto h-[calc(100vh-64px)] sticky top-16 hidden lg:block">
       <nav className="py-5 px-3">
         {sidebarGroups.map((group) => (
           <SidebarGroupItem

@@ -6,7 +6,7 @@ export default function TanCodePage() {
   const isMn = language === "mn";
 
   return (
-    <article className="max-w-3xl">
+    <article className="w-full">
       <h1 className="text-3xl font-bold text-foreground mb-8">{t("docs.tanCode.title")}</h1>
 
       <section className="mb-10">

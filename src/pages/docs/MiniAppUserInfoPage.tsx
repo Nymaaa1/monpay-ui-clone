@@ -62,6 +62,7 @@ export default function MiniAppUserInfoPage() {
       ]}
       responseTables={[
         {
+          title: isMn ? "Хариу" : "Response",
           rows: [
             { name: "code", type: "string", description: isMn ? "Төлөвийн тайлбар код" : "Status description code" },
             { name: "intCode", type: "integer", description: isMn ? "Төлөвийн код" : "Status code" },
@@ -70,6 +71,7 @@ export default function MiniAppUserInfoPage() {
           ],
         },
         {
+          title: isMn ? "result - параметр обьектын тайлбар" : "Result object parameters",
           rows: [
             { name: "userId", type: "integer", description: isMn ? "Нэвтэрсэн хэрэглэгчийн дахин давтагдашгүй ID" : "Unique user ID" },
             { name: "userPhone", type: "integer", description: isMn ? "Нэвтэрсэн хэрэглэгчийн утасны дугаар (phone scope шаардана)" : "User phone number (requires phone scope)" },

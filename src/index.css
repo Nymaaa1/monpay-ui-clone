@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
+/* #514EFF */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -76,4 +76,59 @@
 
 .shadow-card-hover {
   box-shadow: 0 8px 32px 0 hsl(263 84% 55% / 0.1), 0 2px 8px 0 hsl(230 25% 15% / 0.06);
+}
+
+/* ----------------------ADDED FOR MONPAY UI----------------------- */
+.play-btn {
+    /*opacity: 0.8;*/
+    width: 74px;
+    position: absolute;
+    left: 43%;
+    top: 37%;
+    padding: 2px;
+    background: #fff;
+    border-radius: 50%;
+    text-align: center;
+    animation: animateBtn 2s linear infinite;
+    cursor: pointer;
+}
+
+.play-btn:hover {
+    opacity: 1;
+}
+
+@keyframes animateBtn {
+    0% {
+        background: #dbdbdb;
+        box-shadow: 0 0 0 0 #514EFF;
+    }
+    40% {
+        background: #dbdbdb;
+        box-shadow: 0 0 0 20px rgba(255, 193, 7, 0);
+    }
+    80% {
+        background: #dbdbdb;
+        box-shadow: 0 0 0 20px rgba(255, 193, 7, 0);
+    }
+    100% {
+        background: #dbdbdb;
+        box-shadow: 0 0 0 rgba(255, 193, 7, 0);
+    }
+}
+
+#videoModal .modal-dialog {
+    position: relative;
+}
+
+#videoModal .modal-dialog .close {
+    position: absolute;
+    top: 10px;
+    right: -20px;
+    color: #fff;
+    font-size: 32px;
+    font-weight: lighter;
+}
+
+.card-body {
+    min-height: 170px;
 }

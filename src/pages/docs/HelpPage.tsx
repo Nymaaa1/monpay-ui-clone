@@ -34,7 +34,7 @@ export default function HelpPage() {
     : faq;
 
   return (
-    <article className="max-w-3xl">
+    <article className="w-full">
       <h1 className="text-3xl font-bold text-foreground mb-6">{t("docs.help.title")}</h1>
 
       {/* Search bar */}

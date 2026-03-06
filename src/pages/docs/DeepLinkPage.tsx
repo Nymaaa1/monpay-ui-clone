@@ -6,7 +6,7 @@ export default function DeepLinkPage() {
   const isMn = language === "mn";
 
   return (
-    <article className="max-w-3xl">
+    <article className="w-full">
       {/* Header with Postman download */}
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-3xl font-bold text-foreground">{t("docs.deepLink.title")}</h1>

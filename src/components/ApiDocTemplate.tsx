@@ -111,7 +111,7 @@ export default function ApiDocTemplate({
                   <tr key={row.name} className="hover:bg-muted/30 transition-colors">
                     <td className="px-5 py-3 font-mono text-xs text-primary">{row.name}</td>
                     <td className="px-5 py-3 text-muted-foreground">{row.type}</td>
-                    <td className="px-5 py-3 text-foreground/80">{row.description}</td>
+                    <td className="px-5 py-3 text-foreground/80 whitespace-pre-line">{row.description}</td>
                   </tr>
                 ))}
               </tbody>

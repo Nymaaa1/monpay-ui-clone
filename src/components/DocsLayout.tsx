@@ -8,7 +8,7 @@ export default function DocsLayout() {
       <Header />
       <div className="flex flex-1 pt-16">
         <DocsSidebar />
-        <main className="flex-1 px-8 py-10 md:px-10 max-w-4xl">
+        <main className="flex-1 px-8 py-10 md:px-10">
           <Outlet />
         </main>
       </div>

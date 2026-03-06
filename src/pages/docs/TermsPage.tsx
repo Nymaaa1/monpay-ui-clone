@@ -69,7 +69,7 @@ export default function TermsPage() {
       </nav>
 
       {/* Main content */}
-      <div className="flex-1 max-w-3xl">
+      <div className="flex-1 w-full">
         <h1 className="text-3xl font-bold text-foreground mb-2">{t("docs.terms.title")}</h1>
         <p className="text-sm text-muted-foreground mb-8">{t("docs.terms.lastUpdated")}</p>
 
