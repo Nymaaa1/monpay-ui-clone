@@ -103,9 +103,9 @@ export default function ApiDocTemplate({
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-muted/50">
-                  <th className="text-left px-5 py-3.5 font-medium text-foreground">Параметр</th>
-                  <th className="text-left px-5 py-3.5 font-medium text-foreground">Төрөл</th>
-                  <th className="text-left px-5 py-3.5 font-medium text-foreground">Тайлбар</th>
+                  <th className="text-left px-5 py-3.5 font-medium text-foreground">{isMn ? "Параметр" : "Parameter"}</th>
+                  <th className="text-left px-5 py-3.5 font-medium text-foreground">{isMn ? "Төрөл" : "Type"}</th>
+                  <th className="text-left px-5 py-3.5 font-medium text-foreground">{isMn ? "Тайлбар" : "Description"}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
