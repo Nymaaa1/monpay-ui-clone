@@ -80,13 +80,15 @@ const standaloneLinks = [
   },
 ];
 
-export default function DocsSidebar() {
-  const { t } = useTranslation();
+export default function DocsSidebar({ className = "", mobile = false }: { className?: string; mobile?: boolean }) {
   const location = useLocation();
+  const { t, language, setLanguage } = useTranslation();
+  const [docsOpen, setDocsOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const currentPath = location.pathname;
 
   return (
-    <aside className="w-84 shrink-0 border-r border-border bg-background overflow-y-auto h-[calc(100vh-64px)] sticky top-16 hidden lg:block">
+    <aside className={`w-84 shrink-0 border-r border-border bg-background overflow-y-auto h-[calc(100vh-64px)] sticky top-16 hidden lg:block ${className}`}>
       <nav className="py-5 px-3">
         {sidebarGroups.map((group) => (
           <SidebarGroupItem
@@ -125,6 +127,22 @@ export default function DocsSidebar() {
           ))}
         </div>
       </nav>
+      {mobile ? (
+        <div className="flex gap-4 px-4 py-3 border-t border-border mt-auto">
+          <button
+            onClick={() => { setLanguage("mn"); setDocsOpen(false); }}
+            className={`text-sm font-medium ${language === "mn" ? "text-foreground" : "text-muted-foreground"}`}
+          >
+            MN
+          </button>
+          <button
+            onClick={() => { setLanguage("en"); setDocsOpen(false); }}
+            className={`text-sm font-medium ${language === "en" ? "text-foreground" : "text-muted-foreground"}`}
+          >
+            EN
+          </button>
+        </div>
+      ) : null}
     </aside>
   );
 }

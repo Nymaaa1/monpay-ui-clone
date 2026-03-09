@@ -115,6 +115,11 @@ export default function TermsPage() {
                 ? "2.4 Садар самуун сурталчилсан, арьс өнгөөр ялгаварласан, шашин болон улс төрийн утга агуулга бүхий бүтээгдэхүүн үйлчилгээг санал болгох, үзүүлэхийг хориглоно."
                 : "2.4 It is prohibited to offer or provide products and services that promote obscenity, racial discrimination, or contain religious and political content."}
             </li>
+            <li>
+              {isMn
+                ? "2.5 Талууд 7(долоо) хоногийн 24(хорин дөрвөн) цагийн горимд өөр өөрийн системийн хэвийн, найдвартай, тасралтгүй, аюулгүй үйл ажиллагааг бүрэн хангаж ажиллана. Ийнхүү ажиллагаагүйгээс үүссэн хохирлыг буруутай тал бүрэн хариуцна."
+                : "2.5 The Parties shall ensure the normal, reliable, uninterrupted and safe operation of their respective systems 24 hours a day, 7 days a week. The defaulting party shall be fully responsible for the damage caused by such failure."}
+            </li>
           </ul>
         </div>
       </section>

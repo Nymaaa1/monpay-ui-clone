@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import Header from "@/components/Header";
 import DocsSidebar from "@/components/DocsSidebar";
+import MiniFooter from "./MiniFooter";
 
 export default function DocsLayout() {
   return (
@@ -12,6 +13,7 @@ export default function DocsLayout() {
           <Outlet />
         </main>
       </div>
+      <MiniFooter />
     </div>
   );
 }

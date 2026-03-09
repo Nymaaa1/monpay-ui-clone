@@ -9,7 +9,7 @@ export default function MiniAppPage() {
   return (
     <article className="w-full">
       {/* Header with Postman download */}
-      <div className="flex items-center justify-between mb-8">
+      {/* <div className="flex items-center justify-between mb-8">
         <h1 className="text-3xl font-bold text-foreground">
           {t("docs.miniApp.title")}
         </h1>
@@ -27,7 +27,7 @@ export default function MiniAppPage() {
           />
           Download Sample Postman collection
         </a>
-      </div>
+      </div> */}
       {/* Танилцуулга */}
       <section className="mb-10">
         <h2 className="text-xl font-semibold text-primary mb-4">{t("docs.miniApp.introTitle")}</h2>

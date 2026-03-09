@@ -8,7 +8,7 @@ export default function DeepLinkPage() {
   return (
     <article className="w-full">
       {/* Header with Postman download */}
-      <div className="flex items-center justify-between mb-8">
+      {/* <div className="flex items-center justify-between mb-8">
         <h1 className="text-3xl font-bold text-foreground">{t("docs.deepLink.title")}</h1>
         <a
           href="https://wallet.candy.mn/rest/files/Deeplink.postman_collection.json"
@@ -24,7 +24,7 @@ export default function DeepLinkPage() {
           />
           Download Sample Postman collection
         </a>
-      </div>
+      </div> */}
 
       {/* Танилцуулга */}
       <section className="mb-10">

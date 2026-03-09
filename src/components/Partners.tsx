@@ -11,6 +11,7 @@ import logoTomntoms from "@/assets/img/logo/logo_tomntoms.png";
 import logoInternom from "@/assets/img/logo/logo_internom.png";
 import logoHippo from "@/assets/img/logo/logo_hippo.png";
 import logoUbcab from "@/assets/img/logo/logo_ubcab.png";
+import logoJargaldefacto from "@/assets/img/logo/logo_jargaldefacto.png";
 
 const logos = [
   { src: logoCodapay, alt: "Codapay" },
@@ -24,6 +25,7 @@ const logos = [
   { src: logoInternom, alt: "Internom" },
   { src: logoHippo, alt: "Hippo" },
   { src: logoUbcab, alt: "UBCab" },
+  { src: logoJargaldefacto, alt: "Jargaldefacto" },
 ];
 
 export default function Partners() {
