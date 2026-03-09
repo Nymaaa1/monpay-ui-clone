@@ -1,19 +1,20 @@
 import { useTranslation } from "@/context/LanguageContext";
 import ApiDocTemplate from "@/components/ApiDocTemplate";
 
-const phpCode = `$client = new http\\Client;
-$request = new http\\Client\\Request;
+const phpCode = `
+$client = new http\Client;
+$request = new http\Client\Request;
 
-$request->setRequestUrl('https://z-wallet.monpay.mn/v2/api/tancode/transaction?orderId=ORDER_12345');
+$request->setRequestUrl('https://api.monpay.mn/resource/partner/v1/transaction');
 $request->setRequestMethod('GET');
 
-$body = new http\\Message\\Body;
+$body = new http\Message\Body;
+$body->append('<limit>10</limit><offset>0</offset>');
 $request->setBody($body);
 $request->setOptions(array());
 $request->setHeaders(array(
-  'Content-Type' => 'application/json',
-  'Accept' => 'application/json',
-  'Authorization' => 'Bearer {access_token}'
+  'Content-Type' => 'application/xml',
+  'Authorization' => 'Bearer {your token}'
 ));
 
 $client->enqueue($request)->send();
@@ -24,11 +25,10 @@ echo $response->getBody();`;
 const javaCode = `OkHttpClient client = new OkHttpClient().newBuilder().build();
 
 Request request = new Request.Builder()
-  .url("https://z-wallet.monpay.mn/v2/api/tancode/transaction?orderId=ORDER_12345")
+  .url("https://api.monpay.mn/resource/partner/v1/transaction")
   .method("GET", null)
-  .addHeader("Content-Type", "application/json")
-  .addHeader("Accept", "application/json")
-  .addHeader("Authorization", "Bearer {access_token}")
+  .addHeader("Content-Type", "application/xml")
+  .addHeader("Authorization", "Bearer {your token}")
   .build();
 
 Response response = client.newCall(request).execute();`;
@@ -43,36 +43,45 @@ export default function TanCodeTransactionPage() {
       pageTitle="Transaction"
       description={
         isMn
-          ? "Гүйлгээний мэдээлэл шалгах API. Захиалгын дугаараар гүйлгээний төлөв болон дэлгэрэнгүй мэдээллийг авна."
-          : "API to check transaction details. Retrieve transaction status and details by order ID."
+          ? "Борлуулалтын систем дээрх Монпэйээр хийгдсэн худалдан авалтын сүүлийн 6 гүйлгээ харуулна."
+          : "Shows last 6 transactions which made at current sales system."
       }
       codeTabs={[
         { label: "PHP", code: phpCode },
         { label: "JAVA", code: javaCode },
       ]}
       endpointInfo={[
-        { key: "Method", value: "GET" },
-        { key: "URL", value: "https://z-wallet.monpay.mn/v2/api/tancode/transaction" },
-        { key: "Content-Type", value: "application/json" },
-        { key: "Authorization", value: "Bearer {access_token}" },
+        { key: "Method", value: "POST" },
+        { key: "Content-Type", value: "application/xml" },
+        { key: "Authorization", value: "Bearer XXXXXXXXXX" },
       ]}
       responseTables={[
         {
-          title: isMn ? "Хүсэлтийн параметрүүд" : "Request Parameters",
+          title: isMn ? "Хүсэлт" : "Request",
           rows: [
-            { name: "orderId", type: "string", description: isMn ? "Захиалгын дугаар (query parameter)" : "Order ID (query parameter)" },
+            { name: "limit", type: "string", description: isMn ? "Гүйлгээний тоо" : "Number of transactions" },
+            { name: "offset", type: "string", description: isMn ? "Алгасах гүйлгээний тоо" : "Number of to skip transactions" },
           ],
         },
         {
-          title: isMn ? "Хариултын параметрүүд" : "Response Parameters",
+          title: isMn ? "Хариул" : "Response",
           rows: [
-            { name: "code", type: "string", description: isMn ? "Төлөвийн тайлбар код" : "Status description code" },
-            { name: "intCode", type: "integer", description: isMn ? "Төлөвийн код" : "Status code" },
-            { name: "info", type: "string", description: isMn ? "Төлөвийн мэдээлэл" : "Status information" },
-            { name: "result", type: "object", description: isMn ? "Гүйлгээний дэлгэрэнгүй мэдээлэл" : "Transaction detail object" },
-            { name: "result.orderId", type: "string", description: isMn ? "Захиалгын дугаар" : "Order ID" },
-            { name: "result.amount", type: "number", description: isMn ? "Гүйлгээний дүн" : "Transaction amount" },
-            { name: "result.status", type: "string", description: isMn ? "Гүйлгээний төлөв (PENDING, PAID, EXPIRED)" : "Transaction status (PENDING, PAID, EXPIRED)" },
+            { name: "code", type: "string", description: isMn ? "Үйлдэл амжилттай эсэхийг тодорхойлно" : "Code determines if request was successful or not" },
+            { name: "info", type: "string", description: isMn ? "Тайлбар" : "Description" },
+            { name: "requestId", type: "string", description: isMn ? "Үйлдлийн дугаар" : "Request ID" },
+            { name: "limit", type: "string", description: isMn ? "Гүйлгээний тоо" : "Number of transactions" },
+            { name: "offset", type: "string", description: isMn ? "Алгасах гүйлгээний тоо" : "Number of to skip transactions" },
+            { name: "list", type: "array", description: isMn ? "Гүйлгээ" : "Transactions" },
+          ],
+        },
+        {
+          title: isMn ? "Хариуны төрөл" : "Response type",
+          rows: [
+            { name: "code", type: "0", description: isMn ? "Үйлдэл амжилттай" : "Successful" },
+            { name: "code", type: "1", description: isMn ? "Хүсэлт буруу" : "Bad request" },
+            { name: "code", type: "999", description: isMn ? "Дотоод алдаа" : "Internal error" },
+            { name: "info", type: "Successful", description: "" },
+            { name: "info", type: "...", description:  isMn ? "Бусад тайлбар" : "Other descriptions" },
           ],
         },
       ]}

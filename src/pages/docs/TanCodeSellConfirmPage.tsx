@@ -1,45 +1,45 @@
 import { useTranslation } from "@/context/LanguageContext";
 import ApiDocTemplate from "@/components/ApiDocTemplate";
 
-const phpCode = `$client = new http\\Client;
-$request = new http\\Client\\Request;
+const phpCode = `$client = new http\Client;
+$request = new http\Client\Request;
 
-$request->setRequestUrl('https://z-wallet.monpay.mn/v2/api/tancode/sell/confirm');
+$request->setRequestUrl('https://api.monpay.mn/resource/partner/v1/sellconfirm');
 $request->setRequestMethod('POST');
 
-$body = new http\\Message\\Body;
-$body->append(json_encode(array(
-    'phone' => '99112233',
-    'tanCode' => '123456',
-    'orderId' => 'ORDER_12345'
-)));
+$body = new http\Message\Body;
+$body->append('<request>
+	<customer system="ISDN">99XXXXXX</customer>
+	<amount>2</amount>
+	<tancode>273257</tancode>
+</request>');
 
 $request->setBody($body);
 $request->setOptions(array());
 $request->setHeaders(array(
-  'Content-Type' => 'application/json',
-  'Accept' => 'application/json',
-  'Authorization' => 'Bearer {access_token}'
+  'Content-Type' => 'application/xml',
+  'Authorization' => 'Bearer {Your token}'
 ));
-
 $client->enqueue($request)->send();
 
 $response = $client->getResponse();
-echo $response->getBody();`;
+echo $response->getBody();
+                `;
 
 const javaCode = `OkHttpClient client = new OkHttpClient().newBuilder().build();
+MediaType mediaType = MediaType.parse("application/xml");
 
-MediaType mediaType = MediaType.parse("application/json");
-RequestBody body = RequestBody.create(mediaType,
-    "{\\"phone\\": \\"99112233\\", \\"tanCode\\": \\"123456\\", " +
-    "\\"orderId\\": \\"ORDER_12345\\"}");
+RequestBody body = RequestBody.create(mediaType, "<request>
+    <customer system="ISDN">99XXXXXX</customer>
+    <amount>2</amount>
+    <tancode>273257</tancode>
+</request>");
 
 Request request = new Request.Builder()
-  .url("https://z-wallet.monpay.mn/v2/api/tancode/sell/confirm")
+  .url("https://api.monpay.mn/resource/partner/v1/sellconfirm")
   .method("POST", body)
-  .addHeader("Content-Type", "application/json")
-  .addHeader("Accept", "application/json")
-  .addHeader("Authorization", "Bearer {access_token}")
+  .addHeader("Content-Type", "application/xml")
+  .addHeader("Authorization", "Bearer {your token}")
   .build();
 
 Response response = client.newCall(request).execute();`;
@@ -54,8 +54,8 @@ export default function TanCodeSellConfirmPage() {
       pageTitle="Sell Confirm"
       description={
         isMn
-          ? "Борлуулалтын гүйлгээг TAN кодоор баталгаажуулах API. Хэрэглэгчийн оруулсан TAN кодыг шалгаж гүйлгээг дуусгана."
-          : "API to confirm a sell transaction using the TAN code. Verifies the TAN code entered by the customer and completes the transaction."
+          ? "Хэрэглэгчийг Монпэй цахим мөнгөний дансаар утасны дугаар ашиглаж борлуулалтын систем дээр ( Oнлайн шоп болон ПОС – ын програм) худалдан авалт хийх, төлбөр төлөх үед мессежээр ирсэн худалдан авалтын гүйлгээ баталгаажуулах кодыг хавсаргаж гүйлгээг баталгаажуулах зориулалттай функц юм."
+          : "After sell function called this function can be called by using TanCode as a parameter. This function checks customer transaction and confirms it if everything is right."
       }
       codeTabs={[
         { label: "PHP", code: phpCode },
@@ -63,26 +63,36 @@ export default function TanCodeSellConfirmPage() {
       ]}
       endpointInfo={[
         { key: "Method", value: "POST" },
-        { key: "URL", value: "https://z-wallet.monpay.mn/v2/api/tancode/sell/confirm" },
-        { key: "Content-Type", value: "application/json" },
-        { key: "Authorization", value: "Bearer {access_token}" },
+        { key: "Content-Type", value: "application/xml" },
+        { key: "Authorization", value: "Bearer XXXXXXXXXX" },
       ]}
       responseTables={[
         {
-          title: isMn ? "Хүсэлтийн параметрүүд" : "Request Parameters",
+          title: isMn ? "Хүсэлт" : "Request",
           rows: [
-            { name: "phone", type: "string", description: isMn ? "Хэрэглэгчийн утасны дугаар" : "Customer phone number" },
-            { name: "tanCode", type: "string", description: isMn ? "Хэрэглэгчийн оруулсан TAN код" : "TAN code entered by the customer" },
-            { name: "orderId", type: "string", description: isMn ? "Захиалгын дугаар" : "Order ID" },
+            { name: "customer", type: "object", description: isMn ? "Хэрэглэгчийн ID /99xxxxxx, 9999888877776666, 12FA5B1A5D6C5E9E7A/'|trans }}" : "Customer ID /99xxxxxx, 9999888877776666, 12FA5B1A5D6C5E9E7A/'|trans }}" },
+            { name: "customer", type: "attribute", description: isMn ? "ISDN – Утасны дугаар , CARDID – Картын дугаар , NFCID - NFC Картын дугаар, LOYALTYID – Дансны дугаар" : "ISDN – Phone number, CARDID – Card number, NFCID - NFC Card number, LOYALTYID – Account number" },
+            { name: "amount", type: "double", description: isMn ? "Дүн" : "Total amount" },
+            { name: "tancode", type: "string", description: isMn ? "Хэрэглэгчид мессеж -р ирэх код" : "Code delivered by sms" },
           ],
         },
-        {
-          title: isMn ? "Хариултын параметрүүд" : "Response Parameters",
+       {
+          title: isMn ? "Хариу" : "Response",
           rows: [
-            { name: "code", type: "string", description: isMn ? "Төлөвийн тайлбар код" : "Status description code" },
-            { name: "intCode", type: "integer", description: isMn ? "Төлөвийн код" : "Status code" },
-            { name: "info", type: "string", description: isMn ? "Төлөвийн мэдээлэл" : "Status information" },
-            { name: "result", type: "object", description: isMn ? "Гүйлгээний баталгаажуулалтын мэдээлэл" : "Transaction confirmation details" },
+            { name: "code", type: "integer", description: isMn ? "Үйлдэл амжилттай эсэхийг тодорхойлно" : "Code determines if request was successful or not" },
+            { name: "requestId", type: "integer", description: isMn ? "Үйлдлийн дугаар" : "Request ID" },
+            { name: "info", type: "string", description: isMn ? "Тайлбар" : "Description" },
+            { name: "transactionId", type: "object", description: isMn ? "Гүйлгээний дугаар" : "Transaction No" },
+            ],
+        },
+        {
+          title: isMn ? "Хариуны төрөл" : "Response type",
+          rows: [
+            { name: "code", type: "0", description: isMn ? "Үйлдэл амжилттай" : "Successful" },
+            { name: "code", type: "1", description: isMn ? "Хүсэлт буруу" : "Bad request" },
+            { name: "code", type: "999", description: isMn ? "Дотоод алдаа" : "Internal error" },
+            { name: "info", type: "Successful", description: "" },
+            { name: "info", type: "...", description:  isMn ? "Бусад тайлбар" : "Other descriptions" },
           ],
         },
       ]}

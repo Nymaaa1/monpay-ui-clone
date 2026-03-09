@@ -100,7 +100,7 @@ export default function MiniAppCheckInvoicePage() {
             { name: "redirectUri", type: "string", description: isMn ? "Буцах url хаяг" : "redicrectUri that will make transaction complete, that should be opened on web browser." },
             {
               name: "invoiceType", type: "Enum (P2B, P2P, B2B)", description: isMn ? "P2B -> Хэрэглэгчээс мерчант\nP2P -> Хэрэглэгчээс хэрэглэгч\nB2B -> person to MF & MF to organization" : "P2B -> person to merchant\nP2P -> person to person \nB2B -> person to MF & MF to organization" },
-            { name: "bankName(Only B2B connections)", type: "Enum(KHAN, TDB, GOLOMT, \nSTATE,ULAANBAATAR,XAC,CAPITRON,\nARIG,CHINGGIS,BOGD,CREDIT,\nHUGJIL, TURIIN_SAN)", description: isMn ? "Банкны нэр" : "Bank name" },
+            { name: "bankName (Only B2B connections)", type: "Enum(KHAN, TDB, GOLOMT, \nSTATE,ULAANBAATAR,XAC,CAPITRON,\nARIG,CHINGGIS,BOGD,CREDIT,\nHUGJIL, TURIIN_SAN)", description: isMn ? "Банкны нэр" : "Bank name" },
              { name: "bankAccount (Only B2B connections)", type: "string", description: isMn ? "Банкны дансны дугаар" : "Bank account number" },
               { name: "bankAccountName (Only B2B connections)", type: "string", description: isMn ? "Данс эзэмшигчийн нэр" : "Bank account owner name" },
           ]

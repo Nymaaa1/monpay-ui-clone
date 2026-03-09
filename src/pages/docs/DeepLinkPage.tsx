@@ -71,6 +71,24 @@ export default function DeepLinkPage() {
           {isMn ? "Дарааллын диаграм" : "Sequence diagram"}
         </p>
       </section>
+      <section className="mb-10">
+        <p className="text-foreground/80 leading-relaxed mb-4">
+          {isMn
+            ? "Монпэй апликейшн дээр нэхэмжлэх үүсгэхийн тулд биднээс авсан нууц үг болон хэрэглэгчийн id дугаараа ашиглан хандалтын токен авах шаардлагатай. Хандалтын токеныг ашиглан нэхэмжлэх үүсгэх хүсэлтийг Монпэй апликейшны серверт илгээж мөн нэхэмжлэхийг шалгаж болно."
+            : "Before generating invoice on MonPay, client should obtain access token using client id and client secret provided by Mobifinance . After fetching access token client can go calling further requests. With access token client will send generate invoice request on MonPay backend also can check that invoice."}
+        </p>
+        <p className="text-foreground/80 leading-relaxed mb-4">
+          {isMn
+            ? "Нэхэмжлэх үүсгэх хүсэлт дотор буцах uri буюу webhook ийг зааж өгнө. Ингэснээр төлбөр төлөгдсөний дараа Монпэй сервер уг webhook -ыг ашиглан холбогдсон мерчант системд мэдэгдэнэ."
+            : "While sending create invoice request Client should send redirect uri (webhook) with structure provided on this document. Hence, after user paid invoice MonPay backend will notify client with that webhook."}
+        </p>
+        
+        <p className="text-foreground/80 leading-relaxed mb-4">
+          {isMn
+            ? "Хэрэв хэрэглэгч Монпэй апликейшныг утсандаа суулгаагүй байсан бол App store, Play store дээр байрлах Монпэй татах хуудас руу автоматаар үсэрнэ."
+            : "If user did not installed MonPay application beforehand, then user will be redirected to MonPay download page on App store or Play store."}
+        </p>
+      </section>
     </article>
   );
 }

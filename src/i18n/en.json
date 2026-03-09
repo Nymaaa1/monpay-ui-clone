@@ -47,7 +47,7 @@
     "merchantQr": "MERCHANT PRESENTED QR API",
     "merchantQrIntro": "Introduction",
     "merchantQrGenerate": "Generate Purchase QR",
-    "merchantQrCheck": "Check Transaction",
+    "merchantQrCheck": "QR Check purchase",
     "merchantQrWebhook": "Payment web hook",
     "userQr": "USER PRESENTED QR API",
     "userQrIntro": "Introduction",

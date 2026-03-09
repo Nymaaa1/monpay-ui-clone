@@ -37,6 +37,7 @@ import HelpPage from "./pages/docs/HelpPage";
 import PrivacyPage from "./pages/docs/PrivacyPage";
 import DocSubPage from "./pages/docs/DocSubPage";
 import NotFound from "./pages/NotFound";
+import MerchantWebHookPage from "./pages/docs/MerchantWebHookPage";
 
 const queryClient = new QueryClient();
 
@@ -61,7 +62,7 @@ const App = () => (
               <Route path="merchant-qr" element={<MerchantQrPage />} />
               <Route path="merchant-qr/generate" element={<MerchantQrGeneratePage />} />
               <Route path="merchant-qr/check" element={<MerchantQrCheckPage />} />
-              <Route path="merchant-qr/webhook" element={<DocSubPage section="merchant-qr" page="webhook" />} />
+              <Route path="merchant-qr/webhook" element={<MerchantWebHookPage />} />
               {/* User QR */}
               <Route path="user-qr" element={<UserQrPage />} />
               <Route path="user-qr/generate" element={<UserQrGeneratePage />} />

@@ -57,37 +57,49 @@ export default function TanCodeSellCardPage() {
       pageTitle="Sell Card"
       description={
         isMn
-          ? "Картаар борлуулалтын гүйлгээ хийх API. Хэрэглэгчийн картын мэдээлэл болон TAN кодоор баталгаажуулж гүйлгээ хийнэ."
-          : "API to process a card-based sell transaction. The transaction is verified using the customer's card details and TAN code."
+          ? "Хэрэглэгчийг Монпэй цахим мөнгөний дансаар утасны дугаар ашиглаж борлуулалтын систем дээр ( Oнлайн шоп болон ПОС – ын програм) худалдан авалт хийх, төлбөр төлөх үед ашиглах зориулалттай функц юм. Энэхүү функийг ашиглах үед хэрэглэгчид тан код (1 минут) бүхий баталгаажуулах код мессежээр очно. Хэрэглэгчийн гүйлгээ баталгаажуулах тан кодыг “sell confirm” функцэнд хавсаргаж гүйлгээг баталгаажуулна."
+          : "Sell function enables customer to pay for product or service at sales system (POS software or online shop etc.) by using MonPay account. When this function called, one-time TanCode (active for 1 minute) will be delivered to customer phone via Sms. In the next step the TanCode will be passed to Sell Confirm function to confirm customer transaction."
       }
       codeTabs={[
-        { label: "PHP", code: phpCode },
-        { label: "JAVA", code: javaCode },
+        
       ]}
       endpointInfo={[
         { key: "Method", value: "POST" },
-        { key: "URL", value: "https://z-wallet.monpay.mn/v2/api/tancode/sell/card" },
-        { key: "Content-Type", value: "application/json" },
-        { key: "Authorization", value: "Bearer {access_token}" },
+        { key: "Content-Type", value: "application/xml" },
+        { key: "Authorization", value: "Bearer XXXXXXXXXX" },
       ]}
       responseTables={[
         {
-          title: isMn ? "Хүсэлтийн параметрүүд" : "Request Parameters",
+          title: isMn ? "Хүсэлт" : "Request",
           rows: [
-            { name: "phone", type: "string", description: isMn ? "Хэрэглэгчийн утасны дугаар" : "Customer phone number" },
-            { name: "amount", type: "number", description: isMn ? "Борлуулалтын дүн" : "Sale amount" },
-            { name: "orderId", type: "string", description: isMn ? "Захиалгын дугаар" : "Order ID" },
-            { name: "cardNumber", type: "string", description: isMn ? "Картын дугаар" : "Card number" },
-            { name: "description", type: "string", description: isMn ? "Гүйлгээний тайлбар" : "Transaction description" },
+            { name: "customer", type: "object", description: isMn ? "Хэрэглэгчийн ID /99xxxxxx, 9999888877776666, 12FA5B1A5D6C5E9E7A/'|trans }}" : "Customer ID /99xxxxxx, 9999888877776666, 12FA5B1A5D6C5E9E7A/'|trans }}" },
+            { name: "customer", type: "attribute", description: isMn ? "ISDN – Утасны дугаар , CARDID – Картын дугаар , NFCID - NFC Картын дугаар, LOYALTYID – Дансны дугаар" : "ISDN – Phone number, CARDID – Card number, NFCID - NFC Card number, LOYALTYID – Account number" },
+            { name: "amount", type: "double", description: isMn ? "Дүн" : "Amount" },
+            { name: "pin", type: "string", description: "" },
+            { name: "description", type: "string", description: isMn ? "Гүйлгээний утга" : "Transaction note description" },
+            { name: "smsPrefix", type: "string", description: "" },
+            { name: "smsSuffix", type: "string", description: "" },
+            { name: "product", type: "string", description: "" },
+            { name: "productType", type: "string", description: "" },
           ],
         },
         {
-          title: isMn ? "Хариултын параметрүүд" : "Response Parameters",
+          title: isMn ? "Хариу" : "Response",
           rows: [
-            { name: "code", type: "string", description: isMn ? "Төлөвийн тайлбар код" : "Status description code" },
-            { name: "intCode", type: "integer", description: isMn ? "Төлөвийн код" : "Status code" },
-            { name: "info", type: "string", description: isMn ? "Төлөвийн мэдээлэл" : "Status information" },
-            { name: "result", type: "object", description: isMn ? "Картын гүйлгээний мэдээлэл" : "Card transaction result" },
+            { name: "code", type: "integer", description: isMn ? "Үйлдэл амжилттай эсэхийг тодорхойлно" : "Code determines if request was successful or not" },
+            { name: "requestId", type: "integer", description: isMn ? "Үйлдлийн дугаар" : "Request ID" },
+            { name: "info", type: "string", description: isMn ? "Тайлбар" : "Description" },
+            { name: "transactionId", type: "object", description: isMn ? "Гүйлгээний дугаар" : "Transaction No" },
+            ],
+        },
+        {
+          title: isMn ? "Хариуны төрөл" : "Response type",
+          rows: [
+            { name: "code", type: "0", description: isMn ? "Үйлдэл амжилттай" : "Successful" },
+            { name: "code", type: "1", description: isMn ? "Хүсэлт буруу" : "Bad request" },
+            { name: "code", type: "999", description: isMn ? "Дотоод алдаа" : "Internal error" },
+            { name: "info", type: "Successful", description: "" },
+            { name: "info", type: "...", description:  isMn ? "Бусад тайлбар" : "Other descriptions" },
           ],
         },
       ]}

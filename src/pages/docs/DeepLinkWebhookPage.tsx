@@ -12,7 +12,7 @@ export default function DeepLinkWebhookPage() {
       description={
         isMn
           ? "Хэрэглэгч нэхэмжлэгдсэн дүнг төлсний дараа дараах параметрийг агуулсан webhook дуудагдана."
-          : "After the user pays the invoiced amount, a webhook is called containing the following parameters."
+          : "After customer paid your invoice, webhook will called with following query parameters from customer web browser."
       }
       codeTabs={[]}
       endpointInfo={[]}
