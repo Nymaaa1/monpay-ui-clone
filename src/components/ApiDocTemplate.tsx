@@ -41,6 +41,8 @@ export default function ApiDocTemplate({
   children,
 }: ApiDocTemplateProps) {
   const [activeTab, setActiveTab] = useState(0);
+  const { language } = useTranslation();
+  const isMn = language === "mn";
 
   return (
     <article className="max-w-none">
