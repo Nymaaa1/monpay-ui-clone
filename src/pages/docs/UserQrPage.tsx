@@ -7,7 +7,10 @@ export default function UserQrPage() {
 
   return (
     <article className="w-full">
-      <h1 className="text-3xl font-bold text-foreground mb-8">{t("docs.userQr.title")}</h1>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-8">
+        <h1 className="text-3xl font-bold text-foreground">{t("docs.userQr.title")}</h1>
+      </div>
 
       {/* Танилцуулга */}
       <section className="mb-10">
@@ -17,6 +20,10 @@ export default function UserQrPage() {
             ? "Customer presented QR нь ПОС машины QR уншигч төхөөрөмж ашиглан хэрэглэгчийн Монпэй апликейшн дээр үүсгэсэн QR-г уншуулан хэрэглэгчийн апликейшн руу нэхэмжлэх илгээх байдлаар шууд төлөх боломжтой шийдэл юм."
             : "Customer presented QR is a solution that allows direct payment by scanning the QR code generated on the user's MonPay application using a POS machine's QR reader, sending an invoice to the user's application."}
         </p>
+      </section>
+
+      {/* Sequence Diagram */}
+      <section className="mb-10">
         <img
           src={seqDiagram}
           alt={isMn ? "Дарааллын диаграм" : "Sequence diagram"}

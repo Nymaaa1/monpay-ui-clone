@@ -12,11 +12,17 @@ export default function DeepLinkPage() {
         <h1 className="text-3xl font-bold text-foreground">{t("docs.deepLink.title")}</h1>
         <a
           href="https://wallet.candy.mn/rest/files/Deeplink.postman_collection.json"
-          className="flex items-center gap-2 border border-primary text-primary px-4 py-2 rounded-lg hover:bg-primary/5 transition-colors text-sm font-medium"
           target="_blank"
           rel="noopener noreferrer"
+          className="flex items-center gap-2 text-lg border border-primary px-3 py-2 rounded-lg hover:bg-primary/5 transition"
+          style={{ float: "right", marginRight: "5%" }}
         >
-          🔥 {t("docs.miniApp.downloadPostman")}
+          <img
+            src="https://miro.medium.com/max/512/1*fVBL9mtLJmHIH6YpU7WvHQ.png"
+            alt="postman"
+            style={{ width: "40px", height: "40px" }}
+          />
+          Download Sample Postman collection
         </a>
       </div>
 
