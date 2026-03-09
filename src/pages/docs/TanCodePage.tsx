@@ -7,7 +7,10 @@ export default function TanCodePage() {
 
   return (
     <article className="w-full">
-      <h1 className="text-3xl font-bold text-foreground mb-8">{t("docs.tanCode.title")}</h1>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-8">
+        <h1 className="text-3xl font-bold text-foreground">{t("docs.tanCode.title")}</h1>
+      </div>
 
       <section className="mb-10">
         <p className="text-foreground/80 leading-relaxed mb-6">
