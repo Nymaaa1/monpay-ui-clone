@@ -3,16 +3,20 @@ import { useState } from "react";
 import { useTranslation } from "@/context/LanguageContext";
 import laptopImg from "@/assets/laptop.png";
 import playButtonImg from "@/assets/img/other/play-button.png";
+import APICards from "./APICards";
+import backImage from "@/assets/img/other/home-bg.png";
 
 export default function Hero() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   return (
-    <section className="hero-gradient relative min-h-[620px] lg:min-h-[680px] flex items-center overflow-hidden">
-      {/* Soft decorative blurs */}
-      <div className="absolute top-10 right-10 w-[500px] h-[500px] rounded-full bg-white/[0.04] blur-3xl" />
-      <div className="absolute -bottom-20 left-1/4 w-[600px] h-[600px] rounded-full bg-secondary/[0.08] blur-3xl" />
+    <section
+      className="hero-gradient relative min-h-screen flex flex-col overflow-hidden bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: `url(${backImage})`, backgroundPosition: "center bottom 0px", }}
+    >
+      {/* <div className="absolute top-10 right-10 w-[500px] h-[500px] rounded-full bg-white/[0.04] blur-3xl" /> */}
+      {/* <div className="absolute -bottom-20 left-1/4 w-[600px] h-[600px] rounded-full bg-secondary/[0.08] blur-3xl" /> */}
 
       <div className="max-w-7xl mx-auto px-6 pt-28 pb-20 w-full flex flex-col lg:flex-row items-center gap-16">
         {/* Left text */}
@@ -25,7 +29,7 @@ export default function Hero() {
           </p>
           <Link
             to="/guide/mini-app"
-            className="inline-block border border-white/40 text-white px-8 py-3 rounded-xl hover:bg-white/10 hover:border-white/60 transition-all duration-200 text-sm font-medium"
+            className="btn btn-secondary"
           >
             {t("hero.cta")}
           </Link>
@@ -81,6 +85,9 @@ export default function Hero() {
           </div>
         </div>
       )}
+      <div className="pb-0">
+        <APICards />
+      </div>
     </section>
   );
 }

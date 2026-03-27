@@ -4,6 +4,7 @@ import iconPhone from "@/assets/img/icon/icon-phone-contact.png";
 import iconLocation from "@/assets/img/icon/icon-location-pin.png";
 import iconHeadset from "@/assets/img/icon/icon-headset.png";
 import mainImg from "@/assets/img/logo/logo_candydevelopers.png";
+import { useTranslation } from "@/context/LanguageContext";
 
 const socialLinks = [
   { icon: Facebook, href: "https://www.facebook.com/monpay", label: "Facebook" },
@@ -13,6 +14,8 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const { t, language } = useTranslation();
+  const isMn = language === "mn";
   return (
     <footer
       style={{
@@ -35,7 +38,7 @@ export default function Footer() {
             <div className="flex items-center gap-2.5">
               <img src={iconHeadset} alt="" className="w-7" style={{ filter: "brightness(0) invert(1)" }} />
               <span className="text-[15px] font-semibold tracking-wide">
-                Хэрэглэгчийн үйлчилгээний төв
+                {isMn ? "Хэрэглэгчийн үйлчилгээний төв" : "Customer service"}
               </span>
             </div>
             <div className="flex items-center gap-2.5">
@@ -49,7 +52,7 @@ export default function Footer() {
             <div className="flex items-center gap-2.5">
               <img src={iconEmail} alt="" className="w-9" style={{ filter: "brightness(0) invert(1)" }} />
               <span className="text-[15px] font-semibold tracking-wide">
-                И-мэйл хаяг
+                {isMn ? "И-мэйл хаяг" : "Email address"}
               </span>
             </div>
             <div className="flex items-center gap-2.5">
@@ -64,12 +67,12 @@ export default function Footer() {
             <div className="flex items-center gap-2.5">
               <img src={iconPhone} alt="" className="w-9" style={{ filter: "brightness(0) invert(1)" }} />
               <span className="text-[15px] font-semibold tracking-wide">
-                Холбогдох утас
+                {isMn ? "Холбогдох утас" : "Phone number"}
               </span>
             </div>
             <div className="flex items-center gap-2.5">
               <span className="text-[13px] opacity-90">
-                <a href="tel:75752255">75752255 (Ажлын цагаар)
+                <a href="tel:75752255">75752255 ( {isMn ? "Ажлын цагаар" : "Only work hours"})
                 </a>
               </span>
             </div>
@@ -78,7 +81,7 @@ export default function Footer() {
             <div className="flex items-center gap-2.5">
               <img src={iconLocation} alt="" className="w-6" style={{ filter: "brightness(0) invert(1)" }} />
               <span className="text-[15px] font-semibold tracking-wide">
-                Манай хаяг
+                {isMn ? "Манай хаяг" : "Our address"}
               </span>
             </div>
             <div className="flex items-center gap-2.5">

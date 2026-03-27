@@ -35,7 +35,7 @@ export default function APICards() {
                 className="w-52 h-52 object-contain mb-5"
                 loading="lazy"
               />
-              <h3 className="text-primary text-[15px] mb-2" style={{ fontSize: "16px" }}>
+              <h3 className="text-primary text-[15px] mb-2" style={{ fontSize: "16px", color:"#3C008C" }}>
                 {t(`cards.${card.key}.title`)}
               </h3>
               <p className="text-muted-foreground text-sm leading-relaxed" style={{ fontSize: "12px" }}>
