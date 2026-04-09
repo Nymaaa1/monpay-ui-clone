@@ -38,6 +38,7 @@ import PrivacyPage from "./pages/docs/PrivacyPage";
 import DocSubPage from "./pages/docs/DocSubPage";
 import NotFound from "./pages/NotFound";
 import MerchantWebHookPage from "./pages/docs/MerchantWebHookPage";
+import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
 
@@ -48,50 +49,51 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/guide" element={<DocsLayout />}>
-              {/* Mini App */}
-              <Route path="mini-app" element={<MiniAppPage />} />
-              <Route path="mini-app/token" element={<MiniAppTokenPage />} />
-              <Route path="mini-app/user-info" element={<MiniAppUserInfoPage />} />
-              <Route path="mini-app/create-invoice" element={<MiniAppCreateInvoicePage />} />
-              <Route path="mini-app/check-invoice" element={<MiniAppCheckInvoicePage />} />
-              <Route path="mini-app/webhook" element={<MiniAppWebhookPage />} />
-              {/* Merchant QR */}
-              <Route path="merchant-qr" element={<MerchantQrPage />} />
-              <Route path="merchant-qr/generate" element={<MerchantQrGeneratePage />} />
-              <Route path="merchant-qr/check" element={<MerchantQrCheckPage />} />
-              <Route path="merchant-qr/webhook" element={<MerchantWebHookPage />} />
-              {/* User QR */}
-              <Route path="user-qr" element={<UserQrPage />} />
-              <Route path="user-qr/generate" element={<UserQrGeneratePage />} />
-              <Route path="user-qr/check-purchase" element={<UserQrCheckPage />} />
-              <Route path="user-qr/webhook" element={<DocSubPage section="user-qr" page="webhook" />} />
-              {/* Deep Link */}
-              <Route path="deep-link" element={<DeepLinkPage />} />
-              <Route path="deep-link/token" element={<DeepLinkTokenPage />} />
-              <Route path="deep-link/create" element={<DeepLinkCreateInvoicePage />} />
-              <Route path="deep-link/check" element={<DeepLinkCheckInvoicePage />} />
-              <Route path="deep-link/webhook" element={<DeepLinkWebhookPage />} />
-              {/* TAN Code */}
-              <Route path="tan-code" element={<TanCodePage />} />
-              <Route path="tan-code/customer" element={<TanCodeCustomerPage />} />
-              <Route path="tan-code/reward" element={<TanCodeRewardPage />} />
-              <Route path="tan-code/sell" element={<TanCodeSellPage />} />
-              <Route path="tan-code/sell-confirm" element={<TanCodeSellConfirmPage />} />
-              <Route path="tan-code/sell-card" element={<TanCodeSellCardPage />} />
-              <Route path="tan-code/transaction" element={<TanCodeTransactionPage />} />
-              {/* Standalone */}
-              <Route path="ux-guide" element={<UxGuidePage />} />
-              <Route path="terms" element={<TermsPage />} />
-              <Route path="privacy" element={<PrivacyPage />} />
-              <Route path="help" element={<HelpPage />} />
-              {/* <Route path="merchant-web" element={<MerchantWebPage />} /> */}
-              
-            </Route>
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <ScrollToTop/>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/guide" element={<DocsLayout />}>
+                {/* Mini App */}
+                <Route path="mini-app" element={<MiniAppPage />} />
+                <Route path="mini-app/token" element={<MiniAppTokenPage />} />
+                <Route path="mini-app/user-info" element={<MiniAppUserInfoPage />} />
+                <Route path="mini-app/create-invoice" element={<MiniAppCreateInvoicePage />} />
+                <Route path="mini-app/check-invoice" element={<MiniAppCheckInvoicePage />} />
+                <Route path="mini-app/webhook" element={<MiniAppWebhookPage />} />
+                {/* Merchant QR */}
+                <Route path="merchant-qr" element={<MerchantQrPage />} />
+                <Route path="merchant-qr/generate" element={<MerchantQrGeneratePage />} />
+                <Route path="merchant-qr/check" element={<MerchantQrCheckPage />} />
+                <Route path="merchant-qr/webhook" element={<MerchantWebHookPage />} />
+                {/* User QR */}
+                <Route path="user-qr" element={<UserQrPage />} />
+                <Route path="user-qr/generate" element={<UserQrGeneratePage />} />
+                <Route path="user-qr/check-purchase" element={<UserQrCheckPage />} />
+                <Route path="user-qr/webhook" element={<DocSubPage section="user-qr" page="webhook" />} />
+                {/* Deep Link */}
+                <Route path="deep-link" element={<DeepLinkPage />} />
+                <Route path="deep-link/token" element={<DeepLinkTokenPage />} />
+                <Route path="deep-link/create" element={<DeepLinkCreateInvoicePage />} />
+                <Route path="deep-link/check" element={<DeepLinkCheckInvoicePage />} />
+                <Route path="deep-link/webhook" element={<DeepLinkWebhookPage />} />
+                {/* TAN Code */}
+                <Route path="tan-code" element={<TanCodePage />} />
+                <Route path="tan-code/customer" element={<TanCodeCustomerPage />} />
+                <Route path="tan-code/reward" element={<TanCodeRewardPage />} />
+                <Route path="tan-code/sell" element={<TanCodeSellPage />} />
+                <Route path="tan-code/sell-confirm" element={<TanCodeSellConfirmPage />} />
+                <Route path="tan-code/sell-card" element={<TanCodeSellCardPage />} />
+                <Route path="tan-code/transaction" element={<TanCodeTransactionPage />} />
+                {/* Standalone */}
+                <Route path="ux-guide" element={<UxGuidePage />} />
+                <Route path="terms" element={<TermsPage />} />
+                <Route path="privacy" element={<PrivacyPage />} />
+                <Route path="help" element={<HelpPage />} />
+                {/* <Route path="merchant-web" element={<MerchantWebPage />} /> */}
+
+              </Route>
+              <Route path="*" element={<NotFound />} />
+            </Routes>
         </BrowserRouter>
       </TooltipProvider>
     </LanguageProvider>
